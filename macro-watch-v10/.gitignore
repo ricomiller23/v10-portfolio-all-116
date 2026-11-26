@@ -1,0 +1,13 @@
+
+*.log
+.DS_Store
+.env
+.env*
+.env*.local
+.env.local
+.next
+.vercel
+build
+dist
+node_modules
+out

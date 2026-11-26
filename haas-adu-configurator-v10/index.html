@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/images/haven.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>THE ADU MART V10</title>
+    <script>
+      (function() {
+        var h = (window.location.hostname || '').toLowerCase();
+        if (h.includes('store')) {
+          document.title = "THE ADU STORE";
+        } else if (h.includes('mart')) {
+          document.title = "THE ADU MART";
+        } else {
+          document.title = "THE ADU SUPPLY";
+        }
+      })();
+    </script>
+    <meta name="description" content="Turnkey Housing-as-a-Service (HaaS) ADU & Tiny Home Configurator, Parcel Feasibility Screener, and Passive Revenue Calculator." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/v10-responsive.css" />
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="/v10-suite.js" defer></script>
+</body>
+</html>

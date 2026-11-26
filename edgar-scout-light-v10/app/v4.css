@@ -1,0 +1,55 @@
+/* Version 4 Design System */
+:root {
+  --v4-bg: #0a0c10;
+  --v4-surface: #141820;
+  --v4-surface-elevated: #1c222d;
+  --v4-glass: rgba(28, 34, 45, 0.7);
+  --v4-border: rgba(255, 255, 255, 0.08);
+  
+  --v4-primary: #00f2ff;
+  --v4-secondary: #7000ff;
+  --v4-accent: #ff007a;
+  
+  --v4-success: #00ff88;
+  --v4-warning: #ffaa00;
+  --v4-danger: #ff4d4d;
+  
+  --v4-text-primary: #ffffff;
+  --v4-text-secondary: #94a3b8;
+  --v4-text-muted: #64748b;
+  
+  --v4-glow-primary: rgba(0, 242, 255, 0.15);
+  --v4-glow-secondary: rgba(112, 0, 255, 0.15);
+}
+
+.v4-glass-card {
+  background: var(--v4-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--v4-border);
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.v4-glass-card:hover {
+  background: rgba(28, 34, 45, 0.8);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+}
+
+.v4-glow-text {
+  text-shadow: 0 0 12px var(--v4-glow-primary);
+}
+
+.v4-gradient-border {
+  position: relative;
+}
+
+.v4-gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(45deg, var(--v4-primary), var(--v4-secondary));
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.3;
+}

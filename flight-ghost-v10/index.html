@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2'><path d='M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>FLIGHT GHOST — ADS-B Transponder Dark Window & Signal Gap Detector V10</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+      /* Radar wave animation for tactical map markers */
+      @keyframes pulse-ring {
+        0% { transform: scale(0.6); opacity: 0.9; }
+        80%, 100% { transform: scale(2.2); opacity: 0; }
+      }
+      .radar-pulse {
+        position: relative;
+      }
+      .radar-pulse::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border-radius: 50%;
+        border: 2px solid #10b981;
+        animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+      .radar-pulse-cyan::after {
+        border-color: #06b6d4;
+        animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+      .radar-pulse-red::after {
+        border-color: #ef4444;
+        animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      }
+      /* Leaflet custom dark map styles */
+      .leaflet-container {
+        background: #07090e !important;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      }
+      .leaflet-popup-content-wrapper {
+        background: #0d1117 !important;
+        color: #f1f5f9 !important;
+        border: 1px solid #334155 !important;
+        border-radius: 6px !important;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7) !important;
+      }
+      .leaflet-popup-tip {
+        background: #0d1117 !important;
+      }
+      .leaflet-control-zoom a {
+        background: #161b22 !important;
+        color: #38bdf8 !important;
+        border-color: #334155 !important;
+      }
+      .leaflet-control-zoom a:hover {
+        background: #21262d !important;
+        color: #7dd3fc !important;
+      }
+      .leaflet-control-attribution {
+        background: rgba(7, 9, 14, 0.8) !important;
+        color: #64748b !important;
+        font-size: 9px !important;
+      }
+      .leaflet-control-attribution a {
+        color: #0ea5e9 !important;
+      }
+    </style>
+    <link rel="stylesheet" href="/v10-responsive.css" />
+</head>
+  <body class="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script src="/v10-suite.js" defer></script>
+</body>
+</html>

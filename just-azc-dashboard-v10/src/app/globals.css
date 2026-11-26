@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-apple-gray-50: #fbfbfd;
+  --color-apple-gray-100: #f5f5f7;
+  --color-apple-gray-200: #e5e5ea;
+  --color-apple-gray-300: #d1d1d6;
+  --color-apple-gray-400: #c7c7cc;
+  --color-apple-gray-500: #aeaeb2;
+  --color-apple-gray-600: #8e8e93;
+  --color-apple-gray-700: #3a3a3c;
+  --color-apple-gray-800: #2c2c2e;
+  --color-apple-gray-900: #1c1c1e;
+  
+  --color-apple-blue: #007aff;
+  --color-apple-blue-dark: #0a84ff;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-apple-gray-50);
+    --foreground: #1d1d1f;
+    --card: #ffffff;
+    --card-foreground: #1d1d1f;
+    --border: var(--color-apple-gray-200);
+    --sidebar: var(--color-apple-gray-100);
+    --sidebar-foreground: #1d1d1f;
+    --primary: var(--color-apple-blue);
+    --primary-foreground: #ffffff;
+    --muted: var(--color-apple-gray-100);
+    --muted-foreground: var(--color-apple-gray-600);
+    --ring: rgba(0, 122, 255, 0.3);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #000000;
+      --foreground: #f5f5f7;
+      --card: #1c1c1e;
+      --card-foreground: #f5f5f7;
+      --border: #38383a;
+      --sidebar: #1c1c1e;
+      --sidebar-foreground: #f5f5f7;
+      --primary: var(--color-apple-blue-dark);
+      --primary-foreground: #ffffff;
+      --muted: #2c2c2e;
+      --muted-foreground: #8e8e93;
+      --ring: rgba(10, 132, 255, 0.3);
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    .glass {
+      background: rgba(28, 28, 30, 0.7);
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

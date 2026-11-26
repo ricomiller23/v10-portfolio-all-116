@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FFFFFF;
+  --bg-subtle: #F6F8FB;
+  --surface: #FFFFFF;
+  --border: #E4E9F0;
+  --border-strong: #CBD5E1;
+  --text: #0B1220;
+  --text-body: #24303F;
+  --text-muted: #5B6779;
+  --text-faint: #8494A8;
+  --brand: #0E63C4;
+  --brand-hover: #0A4E9E;
+  --brand-soft: #EBF3FD;
+  --brand-ink: #0A3F73;
+  --pos: #067647;
+  --pos-bg: #F0FDF4;
+  --pos-bd: #BBF0CC;
+  --neg: #B42318;
+  --neg-bg: #FEF2F2;
+  --neg-bd: #FBD5D5;
+  --warn: #8A6100;
+  --warn-bg: #FFFBEB;
+  --warn-bd: #FCE8A5;
+  --crit: #C81E1E;
+  --crit-bg: #FEF2F2;
+  --crit-bd: #FBD5D5;
+  --live: #0BA360;
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Manrope', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* Light theme strict: no dark mode styles allowed */

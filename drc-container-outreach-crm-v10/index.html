@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DRC Container Freight — Outreach CRM V10</title>
+<style>
+html, body { max-width: 100vw; overflow-x: hidden; }
+* { box-sizing: border-box; }
+.chip { white-space: normal !important; word-break: break-word; }
+footer { max-width: 100vw; box-sizing: border-box; }
+footer span { word-break: break-word; }
+
+  :root{
+    --bg:#0b0f14; --panel:#121822; --panel2:#161f2c; --border:#232e3d;
+    --text:#e7edf5; --muted:#93a2b6; --accent:#4f9dff; --accent2:#22c58b;
+    --warn:#e6b34d; --danger:#e6667a; --chip:#1c2735;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f5f7fa; --panel:#ffffff; --panel2:#f0f3f8; --border:#dde3ec;
+      --text:#151c26; --muted:#5b6b80; --chip:#eef2f7;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f5f7fa; --panel:#ffffff; --panel2:#f0f3f8; --border:#dde3ec;
+    --text:#151c26; --muted:#5b6b80; --chip:#eef2f7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+  }
+  header{
+    padding:20px 24px; border-bottom:1px solid var(--border);
+    display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;
+    position:sticky; top:0; background:var(--bg); z-index:20;
+  }
+  header h1{font-size:18px; margin:0; font-weight:700;}
+  header p{margin:2px 0 0; color:var(--muted); font-size:12.5px;}
+  .stats{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:8px 14px; text-align:center; min-width:74px;
+  }
+  .stat b{display:block; font-size:17px;}
+  .stat span{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em;}
+  main{padding:20px 24px 80px; max-width:1400px; margin:0 auto;}
+  .toolbar{
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px;
+  }
+  input[type=text], select, textarea{
+    background:var(--panel2); border:1px solid var(--border); color:var(--text);
+    border-radius:8px; padding:8px 10px; font-size:13.5px; font-family:inherit;
+  }
+  input[type=text]{flex:1; min-width:180px;}
+  button{
+    background:var(--accent); color:#fff; border:none; border-radius:8px;
+    padding:8px 14px; font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  button.secondary{background:var(--panel2); color:var(--text); border:1px solid var(--border);}
+  button.ghost{background:transparent; color:var(--accent); padding:4px 8px;}
+  button.small{padding:5px 10px; font-size:12px;}
+  button:hover{filter:brightness(1.08);}
+  .chip{
+    display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px;
+    font-weight:600; background:var(--chip); color:var(--muted); white-space:nowrap;
+  }
+  .chip.cat-nonprofit{background:#1c3350; color:#8ec2ff;}
+  .chip.cat-carrier{background:#1c3d33; color:#7fe0bd;}
+  .chip.cat-gov{background:#3a2a17; color:#f0b866;}
+  .chip.cat-mfr{background:#3a1c33; color:#e79bd6;}
+  .chip.cat-forwarder{background:#22304a; color:#a9c1ea;}
+  .chip.cat-diaspora{background:#33301c; color:#e3d98f;}
+  .chip.cat-crowd{background:#1c3a3a; color:#8fe3e3;}
+  .status{
+    display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px;
+    font-size:11.5px; font-weight:700; border:1px solid transparent;
+  }
+  .status::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+  .s-not{color:var(--muted); background:var(--chip);}
+  .s-contacted{color:var(--accent); background:#132538;}
+  .s-waiting{color:var(--warn); background:#33280f;}
+  .s-responded{color:var(--accent2); background:#0f3327;}
+  .s-secured{color:#0d1b12; background:var(--accent2);}
+  .s-declined{color:var(--danger); background:#331419;}
+  .priority{font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;}
+  .p-high{background:#331419; color:var(--danger);}
+  .p-med{background:#33280f; color:var(--warn);}
+  .p-low{background:var(--chip); color:var(--muted);}
+  .board{display:flex; flex-direction:column; gap:10px;}
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:14px 16px; cursor:pointer; transition:border-color .15s;
+  }
+  .card:hover{border-color:var(--accent);}
+  .card-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;}
+  .card-title{font-size:15px; font-weight:700;}
+  .card-sub{color:var(--muted); font-size:12.5px; margin-top:2px;}
+  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; align-items:center;}
+  .card-meta{display:flex; gap:14px; margin-top:8px; font-size:12px; color:var(--muted); flex-wrap:wrap;}
+  .card-meta b{color:var(--text);}
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,.55); display:none;
+    align-items:flex-start; justify-content:center; z-index:100; padding:30px 16px; overflow-y:auto;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    max-width:640px; width:100%; padding:22px; margin-top:20px;
+  }
+  .modal h2{margin:0 0 4px; font-size:19px;}
+  .modal .close{float:right; background:transparent; color:var(--muted); font-size:20px; padding:0 6px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;}
+  .field textarea{width:100%; min-height:70px; resize:vertical;}
+  .field input, .field select{width:100%;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .notes-box{
+    background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+    padding:10px; font-size:13px; line-height:1.5; color:var(--muted); margin-bottom:12px; white-space:pre-wrap;
+  }
+  .followups{max-height:220px; overflow-y:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:8px;}
+  .fu-item{
+    background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px;
+  }
+  .fu-item .fu-date{color:var(--accent); font-weight:700; font-size:11px; display:block; margin-bottom:3px;}
+  .add-fu{display:flex; gap:8px;}
+  .add-fu textarea{flex:1; min-height:40px;}
+  a.link{color:var(--accent); text-decoration:none;}
+  a.link:hover{text-decoration:underline;}
+  footer{
+    position:fixed; bottom:0; left:0; right:0; background:var(--panel); border-top:1px solid var(--border);
+    padding:8px 16px; font-size:11px; color:var(--muted); display:flex; justify-content:space-between; z-index:5;
+  }
+  .empty{color:var(--muted); text-align:center; padding:40px; font-size:13px;}
+  select#themeToggle{padding:6px 8px;}
+
+  .sync-btn{
+    display:inline-flex; align-items:center; gap:6px; background:var(--panel2); color:var(--text);
+    border:1px solid var(--border); font-weight:600; font-size:12.5px; padding:7px 12px;
+  }
+  .sync-dot{width:7px; height:7px; border-radius:50%; background:var(--muted); flex:none;}
+  .sync-dot.ok{background:var(--accent2);}
+  .sync-dot.bad{background:var(--warn);}
+  .sync-dot.off{background:var(--danger);}
+  .banner{
+    background:#2a2410; border:1px solid #4a3f1a; color:#e6c766; border-radius:10px;
+    padding:10px 14px; font-size:12.5px; margin-bottom:14px; display:flex; gap:10px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+  }
+  :root[data-theme="light"] .banner, @media (prefers-color-scheme: light){ .banner{ background:#fff6dd; border-color:#eddca4; color:#7a5f10; } }
+  .banner b{display:block; margin-bottom:2px;}
+  .banner a{color:inherit; text-decoration:underline;}
+  .sync-panel .field input[readonly]{opacity:.85;}
+  .sync-row{display:flex; gap:8px;}
+  .sync-row input{flex:1;}
+  .sync-steps{font-size:12.5px; color:var(--muted); line-height:1.6; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-top:4px;}
+  .sync-steps code{background:var(--chip); padding:1px 5px; border-radius:4px; font-size:11.5px;}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 680px){
+    header{padding:14px 14px; gap:10px;}
+    header h1{font-size:16px;}
+    header p{font-size:11.5px;}
+    .stats{width:100%; justify-content:flex-start;}
+    .stat{flex:1; min-width:0; padding:7px 6px;}
+    .stat b{font-size:15px;}
+    main{padding:14px 14px 90px;}
+    .toolbar{flex-direction:column; align-items:stretch;}
+    .toolbar input[type=text], .toolbar select, .toolbar button{width:100%;}
+    .toolbar > *{min-height:40px;}
+    .card{padding:12px 13px;}
+    .card-title{font-size:14px;}
+    .card-top{flex-direction:column; align-items:flex-start;}
+    .modal{padding:16px; border-radius:14px; margin-top:0;}
+    .overlay{padding:0; align-items:flex-end;}
+    .modal{max-height:92vh; overflow-y:auto; width:100%; max-width:100%; border-radius:16px 16px 0 0;}
+    .row2{grid-template-columns:1fr;}
+    footer{flex-direction:column; gap:2px; padding:6px 12px; font-size:10px;}
+    button{min-height:40px;}
+    .sync-row{flex-direction:column;}
+  }
+</style>
+  <link rel="stylesheet" href="./v10-responsive.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>DRC Container Freight — Outreach CRM</h1>
+    <p>Tracking funding &amp; free-freight leads for the ~$40k medical container shipment to the DRC</p>
+  </div>
+  <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <div class="stats" id="stats"></div>
+    <button class="sync-btn" id="syncBtn"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Sync</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="bannerArea"></div>
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Search org, contact, notes…" />
+    <select id="filterCategory"></select>
+    <select id="filterStatus"></select>
+    <select id="sortBy">
+      <option value="priority">Sort: Priority</option>
+      <option value="status">Sort: Status</option>
+      <option value="org">Sort: Org name (A–Z)</option>
+      <option value="next">Sort: Next action date</option>
+    </select>
+    <button id="addBtn">+ Add contact</button>
+    <button class="secondary" id="exportBtn">Export CSV</button>
+    <button class="secondary" id="resetBtn">Reset to research data</button>
+  </div>
+
+  <div class="board" id="board"></div>
+</main>
+
+<footer>
+  <span>Data is stored only in this browser (localStorage) — not shared or synced anywhere.</span>
+  <span id="countFoot"></span>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+const CATEGORIES = {
+  nonprofit:  {label:"Turnkey nonprofit shipper", cls:"cat-nonprofit"},
+  carrier:    {label:"Ocean/air carrier CSR", cls:"cat-carrier"},
+  gov:        {label:"Government program", cls:"cat-gov"},
+  mfr:        {label:"Manufacturer / CSR", cls:"cat-mfr"},
+  forwarder:  {label:"Freight forwarder", cls:"cat-forwarder"},
+  diaspora:   {label:"Diaspora / faith network", cls:"cat-diaspora"},
+  crowd:      {label:"Crowdfunding", cls:"cat-crowd"},
+};
+
+const STATUSES = [
+  {v:"not_started", label:"Not started", cls:"s-not"},
+  {v:"contacted",   label:"Contacted",   cls:"s-contacted"},
+  {v:"waiting",     label:"Waiting on reply", cls:"s-waiting"},
+  {v:"responded",   label:"Responded",   cls:"s-responded"},
+  {v:"secured",     label:"Secured / committed", cls:"s-secured"},
+  {v:"declined",    label:"Declined / dead end", cls:"s-declined"},
+];
+
+// ---------- Preloaded research data ----------
+function seedData(){
+  const mk = (o) => Object.assign({
+    id: crypto.randomUUID(),
+    priority: "med",
+    status: "not_started",
+    nextAction: "",
+    followups: [],
+    email: "", phone: "", website: "", contactName: "", title: ""
+  }, o);
+
+  return [
+    mk({
+      org: "MedShare",
+      category: "nonprofit",
+      contactName: "Jason Chernock",
+      title: "Container Shipment Program (Orders)",
+      email: "jchernock@medshare.org",
+      phone: "404-537-5073",
+      website: "https://medshare.org/order-supplies",
+      priority: "high",
+      notes: "Turnkey medical-relief nonprofit. Standard 40ft container fee: $28,000 (all-in: sourcing, warehousing, ocean freight, docs). Already has a DRC pipeline: 47 forty-foot containers shipped to DRC via the Coca-Cola Africa Diaspora Network partnership. Also has received a $400,000 Coca-Cola Africa Foundation grant specifically earmarked for container shipping — evidence they actively pursue freight-sponsorship grants. CEO/President: Charles Redding (since 2014). Process: submit International Container Shipment application (available in English/Spanish/French) -> get approved as recipient -> secure funding -> proof of duty-free clearance from destination country -> they ship to nearest ocean port; you handle port-to-hospital transport.",
+    }),
+    mk({
+      org: "Project C.U.R.E.",
+      category: "nonprofit",
+      contactName: "Janet Kalustian Thomason",
+      title: "Director of National Procurement (manufacturer & hospital relationships); also NGO Sector Lead, PQMD",
+      email: "",
+      phone: "1-888-427-6942 (HQ, Centennial/Denver CO)",
+      website: "https://projectcure.org/order-supplies/ (and https://projectcure.org/crowdfunding/)",
+      priority: "high",
+      notes: "World's largest distributor of donated medical supplies (135+ countries, ~200 containers/year). Average cost to deliver a 40ft container: ~$33,000 (~$15k of that is US-side collection/processing). Runs its OWN crowdfunding page specifically to fund ocean freight of containers — a ready-made template/partner for a $40k ask. Janet Thomason is the direct bridge to manufacturer relationships (she is also PQMD's NGO sector lead, so she can point to which manufacturers fund logistics, not just product). Diaspora-funded precedent: their 41-container Ethiopia project was underwritten by the Ethiopian diaspora — a direct model for a Congolese-diaspora-funded shipment.",
+    }),
+    mk({
+      org: "CMA CGM Foundation — Containers of Hope (Conteneurs d'Espoir)",
+      category: "carrier",
+      contactName: "Tanya Saadé Zeenny (President, CMA CGM Foundation); Founder: Naïla Saadé",
+      title: "Corporate Foundation — humanitarian ocean freight program",
+      email: "",
+      phone: "+33 4 88 91 90 00 (Marseille HQ)",
+      website: "https://www.cmacgm-group.com/en/news-medias/contact-and-gallery",
+      priority: "high",
+      notes: "THE key ocean-carrier target: DRC has been a named priority destination of Containers of Hope since its 2012 launch, and CMA CGM calls Matadi directly (offices in Kinshasa, Matadi, Lubumbashi). Ships 100,000+ tonnes of free humanitarian cargo/year to ~100 countries. NO public application portal — access is via an already-enrolled partner NGO: Action Against Hunger (Action contre la Faim), MSF, UNICEF, ICRC, WFP, French Red Cross, Première Urgence Internationale. Action Against Hunger is the most DRC-active of these partners. Path: get your consignee/sponsor NGO to request space through one of these partners, OR submit a partnership request via the CMA CGM Group contact form. US arm: CMA CGM (America), Norfolk, VA — CEO George Goldman.",
+    }),
+    mk({
+      org: "PQMD (Partnership for Quality Medical Donations)",
+      category: "mfr",
+      contactName: "Elizabeth Ashbourne, Executive Director; Jennifer Liles, Director of Communications & Disaster Response",
+      title: "Industry alliance of pharma/device donor companies + relief NGOs",
+      email: "",
+      phone: "410-848-7036",
+      website: "https://www.pqmd.org",
+      priority: "med",
+      notes: "326 First Street, Suite 32, Annapolis, MD 21403. Not a funder itself, but THE place to learn which of its ~40+ member manufacturers (medical device/pharma companies) will pair a product donation with a cash freight grant. Approach the Executive Director's office for a warm introduction/referral rather than cold-calling manufacturers. Janet Thomason (Project C.U.R.E., above) is also PQMD's NGO Sector Lead — a second route in.",
+    }),
+    mk({
+      org: "Airlink",
+      category: "carrier",
+      contactName: "(Partnership application — no direct named contact found publicly; recent CEO referenced in a 2023 podcast as 'Paloma,' verify current leadership before outreach)",
+      title: "Free/discounted air-cargo broker for vetted nonprofit partners",
+      email: "",
+      phone: "",
+      website: "https://airlinkflight.org/partners/humanitarian-organizations/",
+      priority: "low",
+      notes: "Brokers free/discounted air freight via 50+ partner airlines (United, American, Qatar Airways Cargo, etc.) but ONLY for vetted 501(c)(3) nonprofit partners who complete Airlink's standard partnership application — individuals cannot apply directly. Air freight for a full container's worth of goods would also cost multiples of ocean freight. Best used only if part of the cargo is urgent/high-value and you already operate as (or partner with) a vetted NGO. Kinshasa (N'Djili) is air-servable.",
+    }),
+    mk({
+      org: "Denton Program (DoD / DSCA / State / USAID)",
+      category: "gov",
+      contactName: "DSCA Help Desk; USTRANSCOM Denton Operations (Joint Base Charleston)",
+      title: "Space-available humanitarian cargo on US military aircraft/ships",
+      email: "helpdesk@ohasis.org",
+      phone: "DSCA: (703) 697-9709 · USTRANSCOM Denton Ops: (843) 963-6424 / 6425",
+      website: "https://hatransportation.ohasis.org",
+      priority: "med",
+      notes: "Free space-available transport, authorized under 10 U.S.C. 402, jointly run by DSCA/State/DoD. Confirmed still operating via 2025 DSCA policy memos (25-12, 26-06) despite USAID's 2025 dismantling. One of few channels theoretically open to individuals/small orgs with a legitimate in-country consignee — but SLOW (6-8 wks approval + unpredictable space-available wait, often months) and NO expired or time/temperature-sensitive product allowed. Cargo must be 2,000–100,000 lbs. DRC approval as destination must be confirmed case-by-case. Treat as a free backup, not the primary plan given any time pressure.",
+    }),
+    mk({
+      org: "Good360",
+      category: "nonprofit",
+      contactName: "(Corporate partnerships team — no individual name found publicly)",
+      title: "Product-donation distribution nonprofit",
+      email: "",
+      phone: "",
+      website: "https://good360.org",
+      priority: "low",
+      notes: "Matches corporate surplus goods to vetted member nonprofits; explicitly notes 'many companies pair product donations with financial grants to cover freight' — useful FRAMING to use when pitching a manufacturer, but Good360 itself does not fund international ocean freight for third-party/independent shippers. Better as a source of additional donated product than as a freight funder.",
+    }),
+    mk({
+      org: "UPS Foundation",
+      category: "carrier",
+      contactName: "(Grants team — works almost exclusively through ~20 large institutional partners; no direct individual contact found)",
+      title: "Corporate foundation — logistics-focused disaster/relief grants",
+      email: "",
+      phone: "",
+      website: "https://about.ups.com/us/en/social-impact/global-programs/the-ups-foundation.html",
+      priority: "low",
+      notes: "$16M+ in grants/in-kind logistics in 2025, but almost all channeled through major institutional partners (Red Cross, CARE, UNICEF, MedShare, Good360) — e.g., a recent $25,000 grant to MedShare for DRC clinic supplies. Does not take unsolicited individual applications. Best leverage point: ask MedShare or Good360 to route a UPS Foundation ask on your behalf.",
+    }),
+    mk({
+      org: "Maersk (Special Project Logistics / humanitarian desk)",
+      category: "carrier",
+      contactName: "(Local DRC office / International Development desk — no named contact found)",
+      title: "Ocean carrier — case-by-case humanitarian freight support",
+      email: "",
+      phone: "",
+      website: "https://www.maersk.com/local-information/imea/democratic-republic-of-congo",
+      priority: "low",
+      notes: "Member of the UN Logistics Emergency Teams (LET); has done nominal-cost ($1/container) humanitarian shipments before (e.g., COVID medical aid to India). No standing public grant program — entirely relationship/case-by-case via their International Development or Special Project Logistics desk. Has offices in Kinshasa and Matadi.",
+    }),
+    mk({
+      org: "MSC (Mediterranean Shipping Company) — DRC office",
+      category: "carrier",
+      contactName: "(Local Kinshasa/Matadi office — no named contact found)",
+      title: "Ocean carrier — local DRC presence",
+      email: "",
+      phone: "",
+      website: "https://www.msc.com/en/local-information/africa/dr-congo",
+      priority: "low",
+      notes: "Operating in DRC since 2023 with ~53 staff across Kinshasa/Matadi offices. Has a corporate foundation but no documented open humanitarian-container program comparable to CMA CGM's Containers of Hope. Worth a direct ask to the local office referencing the shipment's humanitarian purpose.",
+    }),
+    mk({
+      org: "Ameritrans Freight",
+      category: "forwarder",
+      contactName: "(Sales/customer service — general inquiry)",
+      title: "US freight forwarder specializing in DR Congo shipments",
+      email: "",
+      phone: "",
+      website: "https://ameritransfreight.com/shipping-to-the-dr-congo-from-the-us/",
+      priority: "med",
+      notes: "Explicitly serves the Congolese diaspora; offers LCL consolidation and delivery to Matadi/Boma. Fallback/DIY option if free-freight programs don't come through — market ocean freight for a 40ft container to Matadi runs roughly $4,900–$6,300.",
+    }),
+    mk({
+      org: "USG Shipping",
+      category: "forwarder",
+      contactName: "(French-speaking reps available — general inquiry)",
+      title: "Freight forwarder, Houston + East Coast to Boma/Matadi",
+      email: "",
+      phone: "",
+      website: "https://usgshipping.com/shipping-to-africa-from-usa/shipping-to-drc-from-usa/",
+      priority: "med",
+      notes: "Runs regular consolidated/flat-rack container service to DRC from Houston and East Coast ports; French-speaking staff useful for DRC-side coordination. Get a quote here as your DIY-cost baseline while free-freight asks are pending.",
+    }),
+    mk({
+      org: "Action Against Hunger (Action contre la Faim) — US",
+      category: "nonprofit",
+      contactName: "(Partnerships/institutional giving team — general inquiry)",
+      title: "CMA CGM Containers of Hope partner NGO, DRC-active",
+      email: "",
+      phone: "",
+      website: "https://www.actionagainsthunger.org",
+      priority: "high",
+      notes: "One of CMA CGM's original and most DRC-active Containers of Hope partners (has delivered 7,500+ tonnes of aid via the program, including to DRC in 2024). If they'll act as or endorse a consignee/partner for this specific shipment, this is the most direct route into free CMA CGM ocean freight to Matadi.",
+    }),
+    mk({
+      org: "Congo Mission Network (Presbyterian Church USA)",
+      category: "diaspora",
+      contactName: "(Network coordinators — general inquiry)",
+      title: "Faith network partnered with the Presbyterian Church in the DRC (CPC/CPK)",
+      email: "",
+      phone: "",
+      website: "",
+      priority: "med",
+      notes: "Decades-long US-DRC church partnership pipeline (health/feeding programs). Good entry point for congregation-level fundraising asks and an existing in-country distribution relationship.",
+    }),
+    mk({
+      org: "Mwendo Congo",
+      category: "diaspora",
+      contactName: "(All-volunteer board — general inquiry)",
+      title: "US diaspora-run nonprofit funding DRC health/education projects",
+      email: "",
+      phone: "",
+      website: "https://mwendocongo.org/",
+      priority: "med",
+      notes: "Has granted roughly $400,000 cumulatively to DRC projects and runs house-party/campaign-style fundraising (e.g., a $60,000 'Project HEAL' campaign) — a direct model and potential co-fundraising partner for a $40k ask.",
+    }),
+    mk({
+      org: "Caritas Congo (Kinshasa)",
+      category: "diaspora",
+      contactName: "(Diocesan/national office — general inquiry)",
+      title: "Potential in-country consignee & distribution partner",
+      email: "",
+      phone: "",
+      website: "",
+      priority: "med",
+      notes: "Large, nationwide Catholic relief network in DRC (~$20M+ revenue). Could serve as the in-country consignee, handle customs/duty-free certification, and manage Matadi→final-destination trucking — solving the receiving-end logistics that most free-freight programs require you to already have arranged.",
+    }),
+    mk({
+      org: "GoFundMe campaign",
+      category: "crowd",
+      contactName: "N/A — self-service platform",
+      title: "Public crowdfunding lane for the residual/all-in cost",
+      email: "",
+      phone: "",
+      website: "https://www.gofundme.com",
+      priority: "med",
+      notes: "Realistic for $40k ONLY with a pre-existing network behind it (diaspora community, church, medical-mission following) — cold crowdfunding rarely reaches five figures. Frame as 'the medicine is donated — help us ship it,' unitize the ask (adopt-a-pallet/CARE-package model), seed with a lead gift before public launch.",
+    }),
+    mk({
+      org: "GlobalGiving campaign",
+      category: "crowd",
+      contactName: "N/A — requires vetted nonprofit partner",
+      title: "Nonprofit-vetted crowdfunding platform",
+      email: "",
+      phone: "",
+      website: "https://www.globalgiving.org",
+      priority: "low",
+      notes: "Requires the beneficiary to be a vetted nonprofit — another reason to lock down 501(c)(3)/fiscal sponsor status early. Good secondary crowdfunding channel alongside GoFundMe.",
+    }),
+    mk({
+      org: "[Template] Medical product manufacturer donating to this shipment",
+      category: "mfr",
+      contactName: "Route the freight ask to the CSR / Corporate Giving / Foundation office — NOT the sales rep who arranged the product donation",
+      title: "Duplicate this row for each actual manufacturer once known",
+      email: "",
+      phone: "",
+      website: "",
+      priority: "med",
+      notes: "Manufacturers routinely donate PRODUCT (tax-deductible under IRC §170(e)(3)) but rarely fund freight directly — that decision sits with the CSR/Foundation office, not sales. Ask them to 'pair the product donation with a freight/logistics grant to complete the impact' (this is literally how Good360 frames successful asks). Use PQMD (Elizabeth Ashbourne / Janet Thomason) for a warm intro if you don't have a direct contact.",
+    }),
+  ];
+}
+
+// ---------- State ----------
+let data = [];
+const STORAGE_KEY = "drc_crm_contacts_v1";
+const SYNC_ID_KEY = "drc_crm_sync_id";
+let syncStatus = "checking"; // checking | synced | unconfigured | offline | error
+let pushTimer = null;
+
+function getOrCreateSyncId(){
+  const url = new URL(window.location.href);
+  const fromUrl = url.searchParams.get("sync");
+  if(fromUrl){
+    localStorage.setItem(SYNC_ID_KEY, fromUrl);
+    url.searchParams.delete("sync");
+    window.history.replaceState({}, "", url.pathname + (url.search ? "?"+url.searchParams.toString() : ""));
+    return fromUrl;
+  }
+  let id = localStorage.getItem(SYNC_ID_KEY);
+  if(!id){
+    id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())).replace(/-/g,"").slice(0,20);
+    localStorage.setItem(SYNC_ID_KEY, id);
+  }
+  return id;
+}
+let SYNC_ID = getOrCreateSyncId();
+
+function loadLocalCache(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ console.error(e); }
+  return null;
+}
+function saveLocalCache(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+  catch(e){ console.error("Local storage failed", e); }
+}
+
+async function load(){
+  data = loadLocalCache() || seedData();
+  render(); // show something immediately
+  try{
+    const res = await fetch(`/api/sync?id=${encodeURIComponent(SYNC_ID)}`);
+    if(res.status === 503){
+      setSyncStatus("unconfigured");
+      saveLocalCache();
+      return;
+    }
+    if(!res.ok) throw new Error("bad response");
+    const json = await res.json();
+    if(json.exists && Array.isArray(json.data) && json.data.length){
+      data = json.data;
+      saveLocalCache();
+      setSyncStatus("synced");
+      render();
+    }else{
+      // fresh sync group — push what we have up so other devices can join it
+      setSyncStatus("synced");
+      pushRemote();
+    }
+  }catch(e){
+    console.error(e);
+    setSyncStatus("offline");
+  }
+}
+
+function save(){
+  saveLocalCache();
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushRemote, 700);
+}
+
+async function pushRemote(){
+  try{
+    const res = await fetch(`/api/sync?id=${encodeURIComponent(SYNC_ID)}`, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({data})
+    });
+    if(res.status === 503){ setSyncStatus("unconfigured"); return; }
+    if(!res.ok) throw new Error("push failed");
+    setSyncStatus("synced");
+  }catch(e){
+    console.error(e);
+    setSyncStatus("offline");
+  }
+}
+
+function setSyncStatus(s){
+  syncStatus = s;
+  const dot = document.getElementById("syncDot");
+  const label = document.getElementById("syncLabel");
+  const banner = document.getElementById("bannerArea");
+  if(!dot) return;
+  dot.className = "sync-dot" + (s==="synced" ? " ok" : s==="offline" ? " bad" : s==="unconfigured" ? " off" : "");
+  label.textContent = s==="synced" ? "Synced" : s==="offline" ? "Offline" : s==="unconfigured" ? "Not synced" : "Checking…";
+  if(s==="unconfigured"){
+    banner.innerHTML = `<div class="banner">
+      <div><b>Cloud sync isn't set up yet</b>This device is saving locally only. Connect a free Vercel storage database to sync across devices — click "Sync" above for the 3 steps.</div>
+      <button class="secondary small" onclick="openSyncPanel()">Set up sync</button>
+    </div>`;
+  }else{
+    banner.innerHTML = "";
+  }
+}
+
+function syncLink(){
+  const url = new URL(window.location.href);
+  url.searchParams.set("sync", SYNC_ID);
+  return url.toString();
+}
+
+function openSyncPanel(){
+  modal.innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>Sync across devices</h2>
+    <p style="color:var(--muted); font-size:12.5px; margin-top:2px;">
+      Status: <b style="color:var(--text)">${syncStatus==="synced"?"Connected — this device is syncing":syncStatus==="offline"?"Connected but couldn't reach the server right now":syncStatus==="unconfigured"?"No cloud storage connected yet":"Checking…"}</b>
+    </p>
+
+    <div class="field">
+      <label>This device's sync link — open it on your phone/other computer to see the same data</label>
+      <div class="sync-row">
+        <input type="text" id="sync-link" readonly value="${syncLink()}" onclick="this.select()" />
+        <button class="small" onclick="navigator.clipboard.writeText(document.getElementById('sync-link').value); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Join a different list (paste a sync link or ID someone shared)</label>
+      <div class="sync-row">
+        <input type="text" id="sync-join" placeholder="Paste link or ID here" />
+        <button class="small" onclick="joinSync()">Join</button>
+      </div>
+    </div>
+
+    ${syncStatus==="unconfigured" ? `
+    <div class="field">
+      <label>One-time setup (2 minutes, free) — needed for sync to actually connect devices</label>
+      <div class="sync-steps">
+        1. Open your Vercel dashboard → the <b>drc-container-outreach-crm</b> project → <b>Storage</b> tab.<br/>
+        2. Click <b>Create Database</b> → choose <b>Upstash</b> (Redis, free tier) → <b>Connect</b> it to this project.<br/>
+        3. That's it — no redeploy needed, just reload this page. The app already looks for the standard <code>KV_REST_API_URL</code> / <code>KV_REST_API_TOKEN</code> variables Vercel sets automatically.
+      </div>
+    </div>` : ""}
+
+    <div class="field">
+      <label>Start a separate, disconnected list on this device</label>
+      <button class="secondary small" onclick="disconnectSync()">Start fresh list</button>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+      <button class="secondary" onclick="closeModal()">Close</button>
+    </div>
+  `;
+  overlay.classList.add("open");
+}
+
+function joinSync(){
+  const raw = document.getElementById("sync-join").value.trim();
+  if(!raw) return;
+  let id = raw;
+  try{
+    if(raw.includes("://")){
+      const u = new URL(raw);
+      id = u.searchParams.get("sync") || raw;
+    }
+  }catch(e){ /* not a URL, treat as raw id */ }
+  id = id.trim();
+  if(!id) return;
+  localStorage.setItem(SYNC_ID_KEY, id);
+  SYNC_ID = id;
+  closeModal();
+  setSyncStatus("checking");
+  load();
+}
+
+function disconnectSync(){
+  if(!confirm("Start a brand-new, disconnected list on this device? You can still reach the old one via its sync link.")) return;
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random())).replace(/-/g,"").slice(0,20);
+  localStorage.setItem(SYNC_ID_KEY, id);
+  SYNC_ID = id;
+  data = seedData();
+  saveLocalCache();
+  closeModal();
+  setSyncStatus("checking");
+  load();
+}
+
+document.getElementById("syncBtn").addEventListener("click", openSyncPanel);
+
+// ---------- Rendering ----------
+const board = document.getElementById("board");
+const statsEl = document.getElementById("stats");
+const countFoot = document.getElementById("countFoot");
+const searchEl = document.getElementById("search");
+const filterCategoryEl = document.getElementById("filterCategory");
+const filterStatusEl = document.getElementById("filterStatus");
+const sortByEl = document.getElementById("sortBy");
+
+function initFilters(){
+  filterCategoryEl.innerHTML = '<option value="">All categories</option>' +
+    Object.entries(CATEGORIES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+  filterStatusEl.innerHTML = '<option value="">All statuses</option>' +
+    STATUSES.map(s=>`<option value="${s.v}">${s.label}</option>`).join("");
+}
+
+function statusMeta(v){ return STATUSES.find(s=>s.v===v) || STATUSES[0]; }
+
+function renderStats(){
+  const total = data.length;
+  const secured = data.filter(d=>d.status==="secured").length;
+  const active = data.filter(d=>["contacted","waiting","responded"].includes(d.status)).length;
+  const notStarted = data.filter(d=>d.status==="not_started").length;
+  statsEl.innerHTML = `
+    <div class="stat"><b>${total}</b><span>Total leads</span></div>
+    <div class="stat"><b style="color:var(--accent2)">${secured}</b><span>Secured</span></div>
+    <div class="stat"><b style="color:var(--accent)">${active}</b><span>In progress</span></div>
+    <div class="stat"><b style="color:var(--muted)">${notStarted}</b><span>Not started</span></div>
+  `;
+}
+
+function applyFilters(list){
+  const q = searchEl.value.trim().toLowerCase();
+  const cat = filterCategoryEl.value;
+  const st = filterStatusEl.value;
+  let out = list.filter(d=>{
+    if(cat && d.category!==cat) return false;
+    if(st && d.status!==st) return false;
+    if(q){
+      const hay = [d.org,d.contactName,d.title,d.notes,d.email].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const sortBy = sortByEl.value;
+  const prOrder = {high:0, med:1, low:2};
+  const stOrder = {secured:0, responded:1, contacted:2, waiting:3, not_started:4, declined:5};
+  out.sort((a,b)=>{
+    if(sortBy==="priority") return (prOrder[a.priority]??9) - (prOrder[b.priority]??9);
+    if(sortBy==="status") return (stOrder[a.status]??9) - (stOrder[b.status]??9);
+    if(sortBy==="org") return a.org.localeCompare(b.org);
+    if(sortBy==="next") return (a.nextAction||"9999").localeCompare(b.nextAction||"9999");
+    return 0;
+  });
+  return out;
+}
+
+function render(){
+  renderStats();
+  const list = applyFilters(data);
+  countFoot.textContent = `Showing ${list.length} of ${data.length} contacts`;
+  if(!list.length){
+    board.innerHTML = `<div class="empty">No contacts match your filters.</div>`;
+    return;
+  }
+  board.innerHTML = list.map(d=>{
+    const cat = CATEGORIES[d.category] || {label:d.category, cls:""};
+    const sm = statusMeta(d.status);
+    return `
+    <div class="card" data-id="${d.id}">
+      <div class="card-top">
+        <div>
+          <div class="card-title">${escapeHtml(d.org)}</div>
+          <div class="card-sub">${escapeHtml(d.contactName||"")}${d.title ? " — "+escapeHtml(d.title) : ""}</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="priority p-${d.priority}">${d.priority.toUpperCase()}</span>
+          <span class="status ${sm.cls}">${sm.label}</span>
+        </div>
+      </div>
+      <div class="card-tags">
+        <span class="chip ${cat.cls}">${cat.label}</span>
+        ${d.website ? `<a class="link" style="font-size:12px" href="${d.website}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Website ↗</a>` : ""}
+        ${d.email ? `<span class="chip">${escapeHtml(d.email)}</span>` : ""}
+        ${d.phone ? `<span class="chip">${escapeHtml(d.phone)}</span>` : ""}
+      </div>
+      <div class="card-meta">
+        ${d.nextAction ? `<span>Next action: <b>${escapeHtml(d.nextAction)}</b></span>` : `<span>No next action set</span>`}
+        <span>${d.followups.length} follow-up note${d.followups.length===1?"":"s"}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  board.querySelectorAll(".card").forEach(card=>{
+    card.addEventListener("click", ()=> openModal(card.dataset.id));
+  });
+}
+
+function escapeHtml(str){
+  return (str||"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+// ---------- Modal ----------
+const overlay = document.getElementById("overlay");
+const modal = document.getElementById("modal");
+
+function openModal(id){
+  const d = id ? data.find(x=>x.id===id) : null;
+  const isNew = !d;
+  const rec = d || {id:crypto.randomUUID(), org:"", category:"forwarder", contactName:"", title:"",
+    email:"", phone:"", website:"", notes:"", status:"not_started", priority:"med", nextAction:"", followups:[]};
+
+  modal.innerHTML = `
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>${isNew ? "Add new contact" : escapeHtml(rec.org)}</h2>
+    <div class="field"><label>Organization</label><input type="text" id="f-org" value="${escapeHtml(rec.org)}" /></div>
+    <div class="row2">
+      <div class="field"><label>Category</label>
+        <select id="f-category">${Object.entries(CATEGORIES).map(([k,v])=>`<option value="${k}" ${k===rec.category?"selected":""}>${v.label}</option>`).join("")}</select>
+      </div>
+      <div class="field"><label>Priority</label>
+        <select id="f-priority">
+          <option value="high" ${rec.priority==="high"?"selected":""}>High</option>
+          <option value="med" ${rec.priority==="med"?"selected":""}>Medium</option>
+          <option value="low" ${rec.priority==="low"?"selected":""}>Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Contact name / role</label><input type="text" id="f-contact" value="${escapeHtml(rec.contactName)}" /></div>
+      <div class="field"><label>Title</label><input type="text" id="f-title" value="${escapeHtml(rec.title)}" /></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Email</label><input type="text" id="f-email" value="${escapeHtml(rec.email)}" /></div>
+      <div class="field"><label>Phone</label><input type="text" id="f-phone" value="${escapeHtml(rec.phone)}" /></div>
+    </div>
+    <div class="field"><label>Website</label><input type="text" id="f-website" value="${escapeHtml(rec.website)}" /></div>
+    <div class="row2">
+      <div class="field"><label>Status</label>
+        <select id="f-status">${STATUSES.map(s=>`<option value="${s.v}" ${s.v===rec.status?"selected":""}>${s.label}</option>`).join("")}</select>
+      </div>
+      <div class="field"><label>Next action date</label><input type="text" id="f-next" placeholder="e.g. 2026-09-25" value="${escapeHtml(rec.nextAction)}" /></div>
+    </div>
+    <div class="field"><label>Background / research notes</label><textarea id="f-notes">${escapeHtml(rec.notes)}</textarea></div>
+
+    ${!isNew ? `
+    <div class="field">
+      <label>Follow-up log</label>
+      <div class="followups" id="fu-list">
+        ${rec.followups.length ? rec.followups.map(f=>`<div class="fu-item"><span class="fu-date">${escapeHtml(f.date)}</span>${escapeHtml(f.text)}</div>`).join("") : '<div style="color:var(--muted); font-size:12.5px;">No follow-ups logged yet.</div>'}
+      </div>
+      <div class="add-fu">
+        <textarea id="f-newnote" placeholder="Log a call, email sent, reply received…"></textarea>
+        <button class="small" onclick="addFollowup('${rec.id}')">Add</button>
+      </div>
+    </div>` : ""}
+
+    <div style="display:flex; justify-content:space-between; margin-top:16px;">
+      <div>${!isNew ? `<button class="secondary" style="color:var(--danger); border-color:var(--danger)" onclick="deleteContact('${rec.id}')">Delete</button>` : ""}</div>
+      <div style="display:flex; gap:8px;">
+        <button class="secondary" onclick="closeModal()">Cancel</button>
+        <button onclick="saveContact('${rec.id}', ${isNew})">Save</button>
+      </div>
+    </div>
+  `;
+  overlay.classList.add("open");
+  overlay.dataset.editingId = rec.id;
+  overlay.dataset.isNew = isNew ? "1" : "0";
+}
+
+function closeModal(){
+  overlay.classList.remove("open");
+}
+
+function saveContact(id, isNewStr){
+  const isNew = isNewStr === true || isNewStr === "true";
+  const payload = {
+    org: document.getElementById("f-org").value.trim() || "Untitled contact",
+    category: document.getElementById("f-category").value,
+    priority: document.getElementById("f-priority").value,
+    contactName: document.getElementById("f-contact").value.trim(),
+    title: document.getElementById("f-title").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
+    phone: document.getElementById("f-phone").value.trim(),
+    website: document.getElementById("f-website").value.trim(),
+    status: document.getElementById("f-status").value,
+    nextAction: document.getElementById("f-next").value.trim(),
+    notes: document.getElementById("f-notes").value.trim(),
+  };
+  if(isNew){
+    data.push(Object.assign({id, followups:[]}, payload));
+  }else{
+    const idx = data.findIndex(x=>x.id===id);
+    if(idx>-1) data[idx] = Object.assign({}, data[idx], payload);
+  }
+  save();
+  closeModal();
+  render();
+}
+
+function addFollowup(id){
+  const textEl = document.getElementById("f-newnote");
+  const text = textEl.value.trim();
+  if(!text) return;
+  const idx = data.findIndex(x=>x.id===id);
+  if(idx===-1) return;
+  const date = new Date().toISOString().slice(0,16).replace("T"," ");
+  data[idx].followups.unshift({date, text});
+  save();
+  openModal(id); // re-render modal with new note
+}
+
+function deleteContact(id){
+  if(!confirm("Delete this contact? This cannot be undone.")) return;
+  data = data.filter(x=>x.id!==id);
+  save();
+  closeModal();
+  render();
+}
+
+// ---------- Export ----------
+function exportCSV(){
+  const headers = ["Organization","Category","Contact","Title","Email","Phone","Website","Status","Priority","NextAction","Notes","FollowupCount"];
+  const rows = data.map(d=>[
+    d.org, CATEGORIES[d.category]?.label || d.category, d.contactName, d.title, d.email, d.phone, d.website,
+    statusMeta(d.status).label, d.priority, d.nextAction, (d.notes||"").replace(/\n/g," "), d.followups.length
+  ]);
+  const csv = [headers, ...rows].map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], {type:"text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "drc-container-outreach.csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ---------- Init ----------
+document.getElementById("addBtn").addEventListener("click", ()=>openModal(null));
+document.getElementById("exportBtn").addEventListener("click", exportCSV);
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("Reset ALL data back to the original researched contact list? Your edits and follow-up notes will be lost.")) return;
+  data = seedData(); save(); render();
+});
+[searchEl, filterCategoryEl, filterStatusEl, sortByEl].forEach(el=>el.addEventListener("input", render));
+overlay.addEventListener("click", (e)=>{ if(e.target===overlay) closeModal(); });
+
+initFilters();
+load();
+</script>
+  <script src="./v10-suite.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FFFFFF;
+  --bg-subtle: #F6F8FB;
+  --surface: #FFFFFF;
+  --border: #E4E9F0;
+  --border-strong: #CBD5E1;
+  --text: #0B1220;
+  --text-body: #24303F;
+  --text-muted: #5B6779;
+  --text-faint: #8494A8;
+  --brand: #0E63C4;
+  --brand-hover: #0A4E9E;
+  --brand-soft: #EBF3FD;
+  --brand-ink: #0A3F73;
+  --critical: #C81E1E;
+  --critical-bg: #FEF2F2;
+  --critical-bd: #FBD5D5;
+  --high: #B54708;
+  --high-bg: #FFF7ED;
+  --high-bd: #FCD9B6;
+  --medium: #8A6100;
+  --medium-bg: #FFFBEB;
+  --medium-bd: #FCE8A5;
+  --low: #067647;
+  --low-bg: #F0FDF4;
+  --low-bd: #BBF0CC;
+  --info: #475569;
+  --info-bg: #F8FAFC;
+  --info-bd: #E4E9F0;
+  --v-confirmed: #0BA360;
+  --v-confirmed-bg: #F0FDF4;
+  --v-confirmed-bd: #BBF0CC;
+  --v-partial: #B7791F;
+  --v-partial-bg: #FFFBEB;
+  --v-partial-bd: #FCE8A5;
+  --v-claimed: #5B6473;
+  --v-claimed-bg: #F8FAFC;
+  --v-claimed-bd: #D8DEE7;
+  --v-contested: #0E63C4;
+  --v-contested-bg: #EBF3FD;
+  --v-contested-bd: #C9DFF7;
+  --v-refuted: #C81E1E;
+  --v-refuted-bg: #FEF2F2;
+  --v-refuted-bd: #FBD5D5;
+  --live: #0BA360;
+  --r-sm: 8px;
+  --r: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+  --sh-xs: 0 1px 2px rgba(16,24,40,.04);
+  --sh-sm: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+  --sh-md: 0 4px 14px rgba(16,24,40,.07);
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --maxw: 1460px;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-body);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text);
+  margin: 0;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+/* Tabular figures across all numbers */
+.num, .font-mono, td, th, [data-num] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile smooth touch scrolling & hide ugly scrollbars on mobile tab lists */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-subtle);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}

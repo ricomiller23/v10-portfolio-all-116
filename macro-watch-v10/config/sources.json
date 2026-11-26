@@ -1,0 +1,142 @@
+[
+  {
+    "id": "fred",
+    "name": "FRED (Federal Reserve Bank of St. Louis)",
+    "url": "https://fred.stlouisfed.org",
+    "type": "api",
+    "tier": 1,
+    "cadence": "15 min",
+    "bias_note": "Official US central bank research database; primary source of historical and current time-series.",
+    "enabled": true
+  },
+  {
+    "id": "bls",
+    "name": "US Bureau of Labor Statistics (BLS)",
+    "url": "https://www.bls.gov",
+    "type": "api",
+    "tier": 1,
+    "cadence": "On release (Monthly)",
+    "bias_note": "Official US government statistical agency for inflation (CPI, PPI) and employment.",
+    "enabled": true
+  },
+  {
+    "id": "bea",
+    "name": "US Bureau of Economic Analysis (BEA)",
+    "url": "https://www.bea.gov",
+    "type": "api",
+    "tier": 1,
+    "cadence": "On release (Monthly/Quarterly)",
+    "bias_note": "Official US agency for GDP, Personal Income, Outlays, and PCE deflator metrics.",
+    "enabled": true
+  },
+  {
+    "id": "federalreserve",
+    "name": "Board of Governors of the Federal Reserve System",
+    "url": "https://www.federalreserve.gov",
+    "type": "html_table",
+    "tier": 1,
+    "cadence": "Event-driven & daily",
+    "bias_note": "Record of authority for US monetary policy statements, FOMC rate decisions, and H.15 rates.",
+    "enabled": true
+  },
+  {
+    "id": "ecb",
+    "name": "European Central Bank (ECB)",
+    "url": "https://www.ecb.europa.eu",
+    "type": "api",
+    "tier": 1,
+    "cadence": "Event-driven & daily",
+    "bias_note": "Central authority for Euro Area monetary policy, deposit facility rate, and staff projections.",
+    "enabled": true
+  },
+  {
+    "id": "eurostat",
+    "name": "Eurostat (European Commission)",
+    "url": "https://ec.europa.eu/eurostat",
+    "type": "sdmx",
+    "tier": 1,
+    "cadence": "Daily releases",
+    "bias_note": "Statistical office of the European Union; official source for HICP, Euro Area GDP, and trade.",
+    "enabled": true
+  },
+  {
+    "id": "imf",
+    "name": "International Monetary Fund (IMF)",
+    "url": "https://www.imf.org",
+    "type": "pdf_report",
+    "tier": 1,
+    "cadence": "Quarterly WEO updates",
+    "bias_note": "Multilateral surveillance body; publishes World Economic Outlook (WEO) global baseline projections.",
+    "enabled": true
+  },
+  {
+    "id": "oecd",
+    "name": "OECD Data Portal",
+    "url": "https://www.oecd.org",
+    "type": "api",
+    "tier": 1,
+    "cadence": "Monthly / Bi-annual",
+    "bias_note": "Intergovernmental economic organisation; source for composite leading indicators and Economic Outlook.",
+    "enabled": true
+  },
+  {
+    "id": "bis",
+    "name": "Bank for International Settlements (BIS)",
+    "url": "https://www.bis.org",
+    "type": "api",
+    "tier": 1,
+    "cadence": "Monthly",
+    "bias_note": "Central bank of central banks; source for total credit, property prices, and cross-border aggregates.",
+    "enabled": true
+  },
+  {
+    "id": "ons",
+    "name": "UK Office for National Statistics (ONS)",
+    "url": "https://www.ons.gov.uk",
+    "type": "api",
+    "tier": 1,
+    "cadence": "Daily / Monthly releases",
+    "bias_note": "Official UK government statistics authority for CPIH, GDP, and labour market data.",
+    "enabled": true
+  },
+  {
+    "id": "pboc_nbs",
+    "name": "People's Bank of China & National Bureau of Statistics",
+    "url": "http://www.stats.gov.cn",
+    "type": "html_table",
+    "tier": 1,
+    "cadence": "Monthly releases",
+    "bias_note": "State statistical releases; state-reported data subject to policy alignment caveats noted in citations.",
+    "enabled": true
+  },
+  {
+    "id": "boj",
+    "name": "Bank of Japan (BoJ)",
+    "url": "https://www.boj.or.jp/en",
+    "type": "html_table",
+    "tier": 1,
+    "cadence": "Event-driven",
+    "bias_note": "Monetary policy authority for Japan; short-term policy interest rate target and Tankan survey.",
+    "enabled": true
+  },
+  {
+    "id": "reuters_macro",
+    "name": "Reuters Global Economics Wire",
+    "url": "https://www.reuters.com/business",
+    "type": "rss",
+    "tier": 2,
+    "cadence": "Real-time / 10 min",
+    "bias_note": "Tier 2 wire service used strictly for contextual commentary and timestamp verification, never as primary print record.",
+    "enabled": true
+  },
+  {
+    "id": "trading_economics",
+    "name": "Trading Economics Scaffolding",
+    "url": "https://tradingeconomics.com",
+    "type": "calendar",
+    "tier": 3,
+    "cadence": "15 min",
+    "bias_note": "Aggregator calendar schedule scaffolding only; marked with explicit tier-3 indicator when consensus referenced.",
+    "enabled": true
+  }
+]

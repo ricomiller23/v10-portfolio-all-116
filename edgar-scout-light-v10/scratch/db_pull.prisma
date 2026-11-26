@@ -1,0 +1,664 @@
+◇ injected env (19) from .env.local // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["auth", "public"]
+}
+
+model users {
+  id                                              String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email                                           String?
+  contact_activities                              contact_activities[]
+  contacts_contacts_assigned_owner_user_idTousers contacts[]           @relation("contacts_assigned_owner_user_idTousers")
+  contacts_contacts_created_byTousers             contacts[]           @relation("contacts_created_byTousers")
+  issuers                                         issuers[]
+  outreach_templates                              outreach_templates[]
+  saved_views                                     saved_views[]
+
+  @@schema("auth")
+}
+
+model AgedDebt {
+  id              String    @id
+  issuerId        String
+  filingId        String?
+  source          String
+  sourceUrl       String?
+  noteType        String?
+  principalUsd    Decimal?  @db.Decimal(20, 2)
+  interestRate    Decimal?  @db.Decimal(8, 4)
+  originationDate DateTime?
+  maturityDate    DateTime?
+  ageDays         Int
+  conversionTerms String?
+  rationale       String
+  detectedAt      DateTime  @default(now())
+  Filing          Filing?   @relation(fields: [filingId], references: [id])
+  Issuer          Issuer    @relation(fields: [issuerId], references: [id])
+
+  @@index([issuerId, ageDays])
+  @@schema("public")
+}
+
+model Export {
+  id        String   @id
+  userId    String
+  format    String
+  query     String
+  blobUrl   String
+  rowCount  Int
+  createdAt DateTime @default(now())
+  User      User     @relation(fields: [userId], references: [id])
+
+  @@schema("public")
+}
+
+model Filing {
+  id                 String               @id
+  accessionNumber    String               @unique
+  formType           FormType
+  filedAt            DateTime
+  periodOfReport     DateTime?
+  issuerId           String
+  insiderId          String
+  rawXmlUrl          String
+  rawHtmlUrl         String?
+  primaryDocUrl      String
+  blobKey            String?
+  score              Int                  @default(0)
+  hasAgedDebt        Boolean              @default(false)
+  hasRestricted      Boolean              @default(false)
+  footnotesText      String?
+  parsedAt           DateTime?
+  createdAt          DateTime             @default(now())
+  AgedDebt           AgedDebt[]
+  Insider            Insider              @relation(fields: [insiderId], references: [id])
+  Issuer             Issuer               @relation(fields: [issuerId], references: [id])
+  RestrictedShareLot RestrictedShareLot[]
+  Transaction        Transaction[]
+
+  @@index([formType, filedAt])
+  @@index([issuerId, filedAt])
+  @@index([score])
+  @@schema("public")
+}
+
+model Insider {
+  id                String              @id
+  cik               String              @unique
+  fullName          String
+  firstName         String?
+  lastName          String?
+  isEntity          Boolean             @default(false)
+  address1          String?
+  address2          String?
+  city              String?
+  state             String?
+  zip               String?
+  country           String?
+  phone             String?
+  email             String?
+  linkedinUrl       String?
+  enrichedAt        DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime
+  notes             String?
+  Filing            Filing[]
+  InsiderIssuerLink InsiderIssuerLink[]
+  Transaction       Transaction[]
+
+  @@schema("public")
+}
+
+model InsiderIssuerLink {
+  id           String   @id
+  insiderId    String
+  issuerId     String
+  isDirector   Boolean  @default(false)
+  isOfficer    Boolean  @default(false)
+  isTenPctOwn  Boolean  @default(false)
+  isOther      Boolean  @default(false)
+  officerTitle String?
+  firstSeen    DateTime
+  lastSeen     DateTime
+  Insider      Insider  @relation(fields: [insiderId], references: [id])
+  Issuer       Issuer   @relation(fields: [issuerId], references: [id])
+
+  @@unique([insiderId, issuerId])
+  @@schema("public")
+}
+
+model Issuer {
+  id                 String               @id
+  cik                String               @unique
+  ticker             String?
+  name               String
+  marketTier         MarketTier
+  sicCode            String?
+  stateOfIncorp      String?
+  fiscalYearEnd      String?
+  hqAddress          String?
+  hqCity             String?
+  hqState            String?
+  hqZip              String?
+  hqCountry          String?
+  phone              String?
+  irEmail            String?
+  irContactName      String?
+  transferAgent      String?
+  website            String?
+  avgDailyVolume     Int?
+  marketCapUsd       BigInt?
+  lastFilingAt       DateTime?
+  passesScreen       Boolean              @default(false)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime
+  AgedDebt           AgedDebt[]
+  Filing             Filing[]
+  InsiderIssuerLink  InsiderIssuerLink[]
+  RestrictedShareLot RestrictedShareLot[]
+  VolumeSnapshot     VolumeSnapshot[]
+
+  @@index([marketTier])
+  @@index([passesScreen, lastFilingAt])
+  @@index([ticker])
+  @@schema("public")
+}
+
+model RestrictedShareLot {
+  id           String           @id
+  issuerId     String
+  filingId     String?
+  insiderId    String?
+  shares       Decimal          @db.Decimal(20, 4)
+  legend       String?
+  rule         String?
+  acquiredAt   DateTime?
+  releasableAt DateTime?
+  status       RestrictedStatus @default(RESTRICTED)
+  rationale    String
+  detectedAt   DateTime         @default(now())
+  Filing       Filing?          @relation(fields: [filingId], references: [id])
+  Issuer       Issuer           @relation(fields: [issuerId], references: [id])
+
+  @@index([issuerId, status])
+  @@schema("public")
+}
+
+model Settings {
+  id             String   @id
+  userId         String   @unique
+  minAdv         Int      @default(15000)
+  lookbackDays   Int      @default(90)
+  tiers          String[]
+  digestCadence  String   @default("daily")
+  slackWebhook   String?
+  discordWebhook String?
+  polygonKey     String?
+  openaiKey      String?
+  User           User     @relation(fields: [userId], references: [id])
+
+  @@schema("public")
+}
+
+model Transaction {
+  id               String    @id
+  filingId         String
+  insiderId        String
+  tableType        TableType
+  securityTitle    String
+  transactionDate  DateTime?
+  transactionCode  String?
+  shares           Decimal?  @db.Decimal(20, 4)
+  pricePerShare    Decimal?  @db.Decimal(20, 4)
+  acquiredDisposed String?
+  ownershipForm    String?
+  natureOfOwner    String?
+  sharesOwnedAfter Decimal?  @db.Decimal(20, 4)
+  underlyingTitle  String?
+  underlyingShares Decimal?  @db.Decimal(20, 4)
+  exercisePrice    Decimal?  @db.Decimal(20, 4)
+  exerciseDate     DateTime?
+  expirationDate   DateTime?
+  footnoteIds      String[]
+  Filing           Filing    @relation(fields: [filingId], references: [id])
+  Insider          Insider   @relation(fields: [insiderId], references: [id])
+
+  @@index([filingId])
+  @@index([transactionDate])
+  @@schema("public")
+}
+
+model User {
+  id        String    @id
+  email     String    @unique
+  name      String?
+  role      Role      @default(ANALYST)
+  createdAt DateTime  @default(now())
+  Export    Export[]
+  Settings  Settings?
+
+  @@schema("public")
+}
+
+model VolumeSnapshot {
+  id         String   @id
+  issuerId   String
+  asOfDate   DateTime
+  adv30      Int
+  adv90      Int?
+  closePrice Decimal? @db.Decimal(20, 4)
+  source     String
+  Issuer     Issuer   @relation(fields: [issuerId], references: [id])
+
+  @@unique([issuerId, asOfDate])
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model contact_activities {
+  id                     String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contact_id             String            @db.Uuid
+  issuer_id              String            @db.Uuid
+  activity_type          activity_type
+  channel                channel_type      @default(manual)
+  activity_at            DateTime          @default(now()) @db.Timestamptz(6)
+  outcome                activity_outcome?
+  summary                String
+  inventory_mentioned    Boolean           @default(false)
+  inventory_type         String?
+  seller_directness      seller_directness @default(unknown)
+  approximate_size       String?
+  restrictions_discussed String?
+  docs_mentioned         Boolean           @default(false)
+  referral_name          String?
+  referral_contact_info  String?
+  referral_notes         String?
+  follow_up_required     Boolean           @default(false)
+  follow_up_date         DateTime?         @db.Timestamptz(6)
+  status_before          contact_status?
+  status_after           contact_status?
+  next_action_type_after next_action_type?
+  next_action_date_after DateTime?         @db.Timestamptz(6)
+  created_by             String?           @db.Uuid
+  created_at             DateTime          @default(now()) @db.Timestamptz(6)
+  contacts               contacts          @relation(fields: [contact_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users                  users?            @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  issuers                issuers           @relation(fields: [issuer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([contact_id, activity_at(sort: Desc)], map: "contact_activities_contact_id_at_idx")
+  @@index([follow_up_date], map: "contact_activities_follow_up_idx", where: raw("(follow_up_required = true)"))
+  @@index([issuer_id, activity_at(sort: Desc)], map: "contact_activities_issuer_id_at_idx")
+  @@index([outcome])
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model contact_tag_links {
+  contact_id   String       @db.Uuid
+  tag_id       String       @db.Uuid
+  contacts     contacts     @relation(fields: [contact_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  contact_tags contact_tags @relation(fields: [tag_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([contact_id, tag_id])
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model contact_tags {
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name              String              @unique
+  color             String?
+  created_at        DateTime?           @default(now()) @db.Timestamptz(6)
+  contact_tag_links contact_tag_links[]
+
+  @@schema("public")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+/// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
+model contacts {
+  id                                                        String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  issuer_id                                                 String               @db.Uuid
+  external_contact_source_id                                String?
+  contact_name                                              String
+  normalized_contact_name                                   String?              @default(dbgenerated("lower(regexp_replace(contact_name, '[^a-zA-Z0-9]+'::text, ''::text, 'g'::text))"))
+  role_title                                                String?
+  contact_type                                              contact_type         @default(other)
+  source                                                    String?
+  phone                                                     String?
+  email                                                     String?
+  preferred_channel                                         channel_type         @default(email)
+  timezone                                                  String?
+  assigned_owner_user_id                                    String?              @db.Uuid
+  thesis_type                                               thesis_type          @default(unknown)
+  thesis_summary                                            String?
+  why_this_issuer                                           String?
+  why_this_contact                                          String?
+  why_now                                                   String?
+  ask_objective                                             String?
+  success_criteria                                          String?
+  thesis_strength_score                                     Int                  @default(0) @db.SmallInt
+  timing_freshness_score                                    Int                  @default(0) @db.SmallInt
+  tradability_market_fit_score                              Int                  @default(0) @db.SmallInt
+  outreach_readiness_score                                  Int                  @default(0) @db.SmallInt
+  role_relevance_score                                      Int                  @default(0) @db.SmallInt
+  inventory_proximity_score                                 Int                  @default(0) @db.SmallInt
+  record_quality_score                                      Int                  @default(0) @db.SmallInt
+  contactability_score                                      Int                  @default(0) @db.SmallInt
+  duplicate_penalty_score                                   Int                  @default(0) @db.SmallInt
+  prior_negative_penalty_score                              Int                  @default(0) @db.SmallInt
+  workflow_friction_penalty_score                           Int                  @default(0) @db.SmallInt
+  priority_score                                            Int                  @default(0) @db.SmallInt
+  relevance_score                                           Int                  @default(0) @db.SmallInt
+  penalty_score                                             Int                  @default(0) @db.SmallInt
+  outreach_score                                            Int                  @default(0) @db.SmallInt
+  score_band                                                score_band           @default(low_priority)
+  score_explanation                                         Json                 @default("{}")
+  score_locked                                              Boolean              @default(false)
+  status                                                    contact_status       @default(new)
+  lead_status                                               lead_status          @default(new)
+  last_contacted_at                                         DateTime?            @db.Timestamptz(6)
+  last_outcome                                              activity_outcome?
+  next_action_type                                          next_action_type     @default(none)
+  next_action_date                                          DateTime?            @db.Timestamptz(6)
+  next_action_notes                                         String?
+  has_referral                                              Boolean              @default(false)
+  referred_by_contact_id                                    String?              @db.Uuid
+  duplicate_of_contact_id                                   String?              @db.Uuid
+  is_reachable                                              Boolean              @default(false)
+  is_active                                                 Boolean              @default(true)
+  notes                                                     String?
+  metadata                                                  Json                 @default("{}")
+  created_by                                                String?              @db.Uuid
+  created_at                                                DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at                                                DateTime             @default(now()) @db.Timestamptz(6)
+  contact_activities                                        contact_activities[]
+  contact_tag_links                                         contact_tag_links[]
+  users_contacts_assigned_owner_user_idTousers              users?               @relation("contacts_assigned_owner_user_idTousers", fields: [assigned_owner_user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users_contacts_created_byTousers                          users?               @relation("contacts_created_byTousers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  contacts_contacts_duplicate_of_contact_idTocontacts       contacts?            @relation("contacts_duplicate_of_contact_idTocontacts", fields: [duplicate_of_contact_id], references: [id], onUpdate: NoAction)
+  other_contacts_contacts_duplicate_of_contact_idTocontacts contacts[]           @relation("contacts_duplicate_of_contact_idTocontacts")
+  issuers                                                   issuers              @relation(fields: [issuer_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  contacts_contacts_referred_by_contact_idTocontacts        contacts?            @relation("contacts_referred_by_contact_idTocontacts", fields: [referred_by_contact_id], references: [id], onUpdate: NoAction)
+  other_contacts_contacts_referred_by_contact_idTocontacts  contacts[]           @relation("contacts_referred_by_contact_idTocontacts")
+
+  @@index([assigned_owner_user_id])
+  @@index([issuer_id])
+  @@index([last_contacted_at(sort: Desc)])
+  @@index([lead_status])
+  @@index([next_action_date])
+  @@index([outreach_score(sort: Desc), next_action_date], map: "contacts_open_queue_idx", where: raw("((is_active = true) AND (status <> ALL (ARRAY['dead'::contact_status, 'closed_won'::contact_status])))"))
+  @@index([outreach_score(sort: Desc)])
+  @@index([status])
+  @@index([thesis_type])
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model issuers {
+  id                      String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  cik                     String               @unique
+  ticker                  String?
+  issuer_name             String
+  normalized_issuer_name  String?              @default(dbgenerated("lower(regexp_replace(issuer_name, '[^a-zA-Z0-9]+'::text, ''::text, 'g'::text))"))
+  thesis_type             thesis_type          @default(unknown)
+  trigger_reason          String?
+  latest_filing_url       String?
+  latest_signal_score     Decimal              @default(0) @db.Decimal(6, 2)
+  tradability_fit_score   Decimal              @default(0) @db.Decimal(6, 2)
+  lead_status             lead_status          @default(new)
+  open_contacts_count     Int                  @default(0)
+  positive_contacts_count Int                  @default(0)
+  last_activity_at        DateTime?            @db.Timestamptz(6)
+  notes                   String?
+  created_by              String?              @db.Uuid
+  created_at              DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at              DateTime             @default(now()) @db.Timestamptz(6)
+  market_tier             String?
+  contact_activities      contact_activities[]
+  contacts                contacts[]
+  users                   users?               @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([latest_signal_score(sort: Desc)])
+  @@index([lead_status])
+  @@index([thesis_type])
+  @@index([ticker])
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model outreach_templates {
+  id               String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key              String       @unique
+  name             String
+  channel          channel_type
+  subject_template String?
+  body_template    String
+  is_system        Boolean      @default(false)
+  created_by       String?      @db.Uuid
+  created_at       DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime     @default(now()) @db.Timestamptz(6)
+  users            users?       @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@schema("public")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model saved_views {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String
+  slug           String
+  description    String?
+  scope          saved_view_scope @default(private)
+  owner_user_id  String?          @db.Uuid
+  is_default     Boolean          @default(false)
+  sort_by        String           @default("outreach_score")
+  sort_direction String           @default("desc")
+  filters        Json             @default("{}")
+  columns        Json             @default("[]")
+  created_at     DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime         @default(now()) @db.Timestamptz(6)
+  users          users?           @relation(fields: [owner_user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([owner_user_id, slug], map: "saved_views_owner_slug_idx")
+  @@schema("public")
+}
+
+enum FormType {
+  F3
+  F3A
+  F4
+  F4A
+  F5
+  S1
+  S1A
+  SC13D
+  SC13G
+
+  @@schema("public")
+}
+
+enum MarketTier {
+  OTCBB
+  OTCQB
+  OTCQX
+  PINK_CURRENT
+  PINK_LIMITED
+  PINK_NO_INFO
+  GREY
+  EXPERT
+  NYSE
+  NASDAQ
+  OTHER
+
+  @@schema("public")
+}
+
+enum RestrictedStatus {
+  RESTRICTED
+  ELIGIBLE_SOON
+  RELEASED
+
+  @@schema("public")
+}
+
+enum Role {
+  ADMIN
+  ANALYST
+  VIEWER
+
+  @@schema("public")
+}
+
+enum TableType {
+  NON_DERIVATIVE
+  DERIVATIVE
+
+  @@schema("public")
+}
+
+enum activity_outcome {
+  no_answer
+  voicemail_left
+  email_sent
+  reply_received
+  wrong_contact
+  referred
+  no_inventory
+  possible_inventory
+  docs_pending
+  closed
+  other
+
+  @@schema("public")
+}
+
+enum activity_type {
+  call
+  voicemail
+  email
+  inbound_reply
+  note
+  referral
+  docs_request
+  docs_received
+  status_change
+  score_change
+  next_action_change
+
+  @@schema("public")
+}
+
+enum channel_type {
+  phone
+  email
+  manual
+  system
+
+  @@schema("public")
+}
+
+enum contact_status {
+  new
+  queued
+  contacted
+  wrong_contact
+  referred
+  no_inventory
+  possible_inventory
+  docs_pending
+  follow_up_scheduled
+  dead
+  closed_won
+
+  @@schema("public")
+}
+
+enum contact_type {
+  insider
+  director
+  officer
+  ten_percent_owner
+  fund
+  llc_holder
+  company_contact
+  legal
+  ir
+  transfer_agent
+  broker
+  referral
+  other
+
+  @@schema("public")
+}
+
+enum lead_status {
+  new
+  qualified
+  queued
+  active
+  possible_inventory
+  docs_pending
+  dead
+  closed_won
+
+  @@schema("public")
+}
+
+enum next_action_type {
+  call
+  email
+  follow_up_call
+  follow_up_email
+  request_docs
+  review_docs
+  research
+  wait
+  close
+  none
+
+  @@schema("public")
+}
+
+enum saved_view_scope {
+  private
+  team
+  global
+
+  @@schema("public")
+}
+
+enum score_band {
+  hot
+  warm
+  monitor
+  low_priority
+
+  @@schema("public")
+}
+
+enum seller_directness {
+  direct
+  indirect
+  unknown
+
+  @@schema("public")
+}
+
+enum thesis_type {
+  aged_debt
+  restricted_block
+  both
+  unknown
+
+  @@schema("public")
+}
+
+

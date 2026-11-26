@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f141c' stroke='%23d4a441' stroke-width='4'/%3E%3Ccircle cx='22' cy='22' r='7' fill='%238f1d2c'/%3E%3Ccircle cx='42' cy='42' r='7' fill='%23f4ede2'/%3E%3C/svg%3E" />
+    <title>Royal Backgammon 3D — The Midnight Salon V10</title>
+    <meta
+      name="description"
+      content="The Midnight Salon — A private backgammon club at 1:47 a.m. 3D physics, cinematic stone motion, Three.js safe-frame table fit, and tournament play."
+    />
+    <link rel="stylesheet" href="/v10-responsive.css" />
+</head>
+  <body>
+    <!-- Full-Viewport 3D WebGL Canvas Mount -->
+    <div id="canvas-stage" aria-label="3D Backgammon Table"></div>
+
+    <!-- Subtle Loading Curtain while GLB & Salon IBL initialize -->
+    <div id="loading-curtain" class="loading-curtain">
+      <div class="loading-card">
+        <div class="crest-badge">THE MIDNIGHT SALON • 1:47 AM</div>
+        <h1 class="loading-title">Royal Backgammon 3D</h1>
+        <p class="loading-sub">Preparing Mahogany Table &amp; Onyx-Ivory Stones…</p>
+      </div>
+    </div>
+
+    <!-- Opening Game Selection Modal (Shown on Salon Entry & New Game) -->
+    <dialog id="opening-dialog" class="salon-dialog opening-dialog" aria-labelledby="opening-dialog-title" closedby="any">
+      <div class="dialog-form">
+        <div class="dialog-header">
+          <div>
+            <span class="brand-eyebrow">THE MIDNIGHT SALON</span>
+            <h2 id="opening-dialog-title" class="dialog-title">Select Your Game</h2>
+          </div>
+          <button id="btn-close-opening" type="button" class="icon-btn" aria-label="Close Game Selection">
+            ✕
+          </button>
+        </div>
+
+        <div class="variant-grid" role="radiogroup" aria-label="Game Variant Selection">
+          <!-- Variant Card 1: Royal Backgammon (Classic) -->
+          <div
+            id="card-variant-classic"
+            class="variant-card active"
+            tabindex="0"
+            role="radio"
+            aria-checked="true"
+            data-variant="classic"
+          >
+            <div class="variant-card-header">
+              <span class="variant-icon">👑</span>
+              <div class="variant-meta">
+                <h3 class="variant-name">Royal Backgammon</h3>
+                <span class="variant-tag">Classic Tournament</span>
+              </div>
+            </div>
+            <p class="variant-desc">
+              Standard 15-stone starting formation. Doubling cube active, prime building, and classic bearing off.
+            </p>
+            <div class="variant-specs">
+              <span>Formation: Standard 15</span> • <span>Cube: Active</span>
+            </div>
+          </div>
+
+          <!-- Variant Card 2: Acey-Deucey -->
+          <div
+            id="card-variant-acey"
+            class="variant-card"
+            tabindex="0"
+            role="radio"
+            aria-checked="false"
+            data-variant="acey_deucey"
+          >
+            <div class="variant-card-header">
+              <span class="variant-icon">⚓</span>
+              <div class="variant-meta">
+                <h3 class="variant-name">Acey-Deucey</h3>
+                <span class="variant-tag">Navy &amp; Marine Tradition</span>
+              </div>
+            </div>
+            <p class="variant-desc">
+              All 15 stones enter from off-board. Roll 1-2 for free choice of any double plus an extra roll. No doubling cube.
+            </p>
+            <div class="variant-specs">
+              <span>Formation: Enter from Bar</span> • <span>Bonus: 1-2 Roll Choice</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="opening-options-row">
+          <div class="field-row opening-field">
+            <label for="opening-difficulty" class="field-label">AI Difficulty</label>
+            <select id="opening-difficulty" class="salon-select">
+              <option value="club" selected>Club Casual</option>
+              <option value="master">Master (Positional + Pip Race)</option>
+              <option value="grandmaster">Grandmaster (Primes &amp; Shot Odds)</option>
+            </select>
+          </div>
+
+          <div class="field-row opening-field">
+            <label for="opening-mode" class="field-label">Opponent</label>
+            <select id="opening-mode" class="salon-select">
+              <option value="ai" selected>vs. Salon AI (Black)</option>
+              <option value="pass">2-Player Pass &amp; Play</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dialog-footer opening-footer">
+          <button id="btn-start-opening-game" type="button" class="action-btn action-btn-gold btn-enter-salon">
+            🎲 Take Your Seat &amp; Play
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Non-Blocking HUD Layer -->
+    <div class="hud-root">
+      <!-- Top Match Ribbon (56px Desktop / 64px Mobile Portrait) -->
+      <header class="top-bar match-ribbon">
+        <!-- White Player Telemetry (Left) -->
+        <div id="card-player-w" class="player-cluster player-w active-turn">
+          <span class="checker-swatch swatch-white" aria-hidden="true"></span>
+          <div class="player-meta">
+            <div class="player-name-row">
+              <span class="player-label">White</span>
+              <span id="label-w-role" class="player-role">(You)</span>
+            </div>
+            <div class="player-stats">
+              Score <strong id="score-w">0</strong>/<span id="target-w">5</span> • Pips <strong id="pips-w">167</strong> • Off <strong id="off-w">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Turn & Cube Match Ribbon -->
+        <div class="match-center-cluster">
+          <div class="cube-brass-bezel" title="Current Doubling Cube Stakes">
+            <span class="cube-sub">CUBE</span>
+            <strong id="hud-cube-val">1×</strong>
+          </div>
+          <span id="hud-variant-badge" class="variant-chip" title="Active Game Variant">Royal Backgammon</span>
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+            White&apos;s Turn — Click <strong>Roll Dice</strong> (or press <code>Space</code>)
+          </div>
+        </div>
+
+        <!-- Black Player Telemetry (Right) -->
+        <div id="card-player-b" class="player-cluster player-b">
+          <div class="player-meta text-right">
+            <div class="player-name-row justify-end">
+              <span class="player-label">Black</span>
+              <span id="label-b-role" class="player-role">(Club Casual AI)</span>
+            </div>
+            <div class="player-stats">
+              Score <strong id="score-b">0</strong>/<span id="target-b">5</span> • Pips <strong id="pips-b">167</strong> • Off <strong id="off-b">0</strong>
+            </div>
+          </div>
+          <span class="checker-swatch swatch-black" aria-hidden="true"></span>
+        </div>
+
+        <!-- Mobile Drawer Toggle Hamburger -->
+        <button
+          id="btn-mobile-drawer"
+          type="button"
+          class="icon-btn mobile-drawer-toggle"
+          aria-label="Toggle Salon Ledger and Settings"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </header>
+
+      <!-- 18px Vertical Ledger Tab (Left Edge, Desktop) -->
+      <button
+        id="ledger-tab"
+        type="button"
+        class="ledger-tab"
+        aria-label="Toggle Salon Ledger Sheet"
+        aria-expanded="false"
+        title="Open Salon Ledger, Cameras &amp; Settings"
+      >
+        <span class="ledger-tab-text">📜 SALON LEDGER</span>
+      </button>
+
+      <!-- Slide-Over Ledger & Settings Sheet (Closed by default on desktop & mobile) -->
+      <aside id="side-drawer" class="side-drawer ledger-sheet" aria-label="Salon Ledger, Cameras &amp; Settings">
+        <div class="ledger-header">
+          <div>
+            <span class="brand-eyebrow">THE MIDNIGHT SALON</span>
+            <h2 class="ledger-title">Salon Ledger &amp; Controls</h2>
+          </div>
+          <button id="btn-close-ledger" type="button" class="icon-btn" aria-label="Close Ledger Sheet">
+            ✕
+          </button>
+        </div>
+
+        <!-- Camera Presets & Director Controls -->
+        <div class="drawer-section">
+          <div class="section-header">
+            <span>🎥 Camera Presets</span>
+            <span id="active-cam-badge" class="micro-badge">White Seat</span>
+          </div>
+          <div class="cam-grid">
+            <button type="button" class="cam-btn active" data-cam="white" id="cam-btn-white" aria-pressed="true">
+              <span class="cam-key">1</span> White Seat
+            </button>
+            <button type="button" class="cam-btn" data-cam="top" id="cam-btn-top" aria-pressed="false">
+              <span class="cam-key">2</span> Top-Down
+            </button>
+            <button type="button" class="cam-btn" data-cam="black" id="cam-btn-black" aria-pressed="false">
+              <span class="cam-key">3</span> Black Seat
+            </button>
+            <button type="button" class="cam-btn" data-cam="cinematic" id="cam-btn-cinematic" aria-pressed="false">
+              <span class="cam-key">4</span> Salon Angle
+            </button>
+            <button type="button" class="cam-btn" data-cam="bar" id="cam-btn-bar" aria-pressed="false">
+              <span class="cam-key">5</span> Bar &amp; Dice
+            </button>
+            <button type="button" class="cam-btn" data-cam="tray" id="cam-btn-tray" aria-pressed="false">
+              <span class="cam-key">6</span> Bear-Off Tray
+            </button>
+          </div>
+          <p class="cam-tip">
+            Keys <code>1–6</code> • Drag to orbit • <code>WASD</code> drone fly
+          </p>
+        </div>
+
+        <!-- Board Felt & Inlay Palettes -->
+        <div class="drawer-section">
+          <div class="section-header">
+            <span>🎨 Board Baize &amp; Inlay</span>
+            <span id="active-palette-badge" class="micro-badge">Emerald</span>
+          </div>
+          <div class="palette-list" role="group" aria-label="Board Color Palette">
+            <button
+              type="button"
+              id="btn-palette-emerald"
+              data-palette="emerald"
+              class="palette-btn active"
+              aria-pressed="true"
+            >
+              <span class="palette-chip chip-emerald" aria-hidden="true"></span>
+              <span class="palette-name">Royal Emerald &amp; Ruby</span>
+              <span class="palette-check" aria-hidden="true">✓</span>
+            </button>
+            <button
+              type="button"
+              id="btn-palette-sapphire"
+              data-palette="sapphire"
+              class="palette-btn"
+              aria-pressed="false"
+            >
+              <span class="palette-chip chip-sapphire" aria-hidden="true"></span>
+              <span class="palette-name">Monte Carlo Sapphire</span>
+              <span class="palette-check" aria-hidden="true">✓</span>
+            </button>
+            <button
+              type="button"
+              id="btn-palette-bordeaux"
+              data-palette="bordeaux"
+              class="palette-btn"
+              aria-pressed="false"
+            >
+              <span class="palette-chip chip-bordeaux" aria-hidden="true"></span>
+              <span class="palette-name">Imperial Bordeaux &amp; Jade</span>
+              <span class="palette-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Match Notation History -->
+        <div class="drawer-section">
+          <div class="section-header">
+            <span>📜 Match Notation</span>
+            <span id="turn-counter-badge" class="micro-badge">Turn 1</span>
+          </div>
+          <ol id="move-log-list" class="move-log-list">
+            <li class="move-log-empty">Roll dice to begin opening turn.</li>
+          </ol>
+        </div>
+
+        <!-- Quick Controls & Settings Triggers -->
+        <div class="drawer-section">
+          <div class="section-header">
+            <span>⚙ Salon Configuration</span>
+          </div>
+          <div class="quick-switches">
+            <label class="switch-row" for="switch-sound">
+              <span>Studio Foley Sound</span>
+              <input id="switch-sound" type="checkbox" switch checked />
+            </label>
+            <label class="switch-row" for="switch-autocam">
+              <span>Dynamic Camera Flight</span>
+              <input id="switch-autocam" type="checkbox" switch />
+            </label>
+            <label class="switch-row" for="switch-labels">
+              <span>Engraved Point Numbers</span>
+              <input id="switch-labels" type="checkbox" switch checked />
+            </label>
+            <label class="switch-row" for="switch-reduced-motion">
+              <span>Reduced Motion (150ms Slides)</span>
+              <input id="switch-reduced-motion" type="checkbox" switch />
+            </label>
+          </div>
+          <div class="ledger-actions">
+            <button id="btn-open-settings" type="button" class="hud-btn" title="Match Settings &amp; Rules">
+              ⚙ Tournament Settings &amp; Rules
+            </button>
+            <button id="btn-new-game" type="button" class="hud-btn hud-btn-gold" title="Start a Fresh Game">
+              ↻ New Game
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Doubling Cube Decision Tray (Over Table) -->
+      <div id="double-decision-card" class="decision-card brass-tray hidden" role="region" aria-label="Doubling Cube Offer">
+        <div class="crest-badge">STAKES RAISED</div>
+        <h2 id="double-decision-title" class="decision-title">Doubling Cube Offered (2×)</h2>
+        <p id="double-decision-desc" class="decision-desc">
+          Accept the raised stakes or concede current cube value?
+        </p>
+        <div class="decision-actions">
+          <button id="btn-accept-double" type="button" class="action-btn action-btn-primary">
+            ✓ Take Double
+          </button>
+          <button id="btn-drop-double" type="button" class="action-btn action-btn-danger">
+            ✕ Pass / Concede
+          </button>
+        </div>
+      </div>
+
+      <!-- Acey-Deucey Double Choice Tray -->
+      <div id="acey-double-card" class="decision-card brass-tray hidden" role="region" aria-label="Acey-Deucey Double Choice">
+        <div class="crest-badge">⚓ ACEY-DEUCEY BONUS</div>
+        <h2 class="decision-title">Choose Any Double</h2>
+        <p class="decision-desc">
+          You played the 1 and 2! Choose any double to play 4 moves:
+        </p>
+        <div class="double-choice-grid">
+          <button id="btn-double-1" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="1">1-1</button>
+          <button id="btn-double-2" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="2">2-2</button>
+          <button id="btn-double-3" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="3">3-3</button>
+          <button id="btn-double-4" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="4">4-4</button>
+          <button id="btn-double-5" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="5">5-5</button>
+          <button id="btn-double-6" type="button" class="action-btn action-btn-gold btn-pick-double" data-double="6">6-6</button>
+        </div>
+      </div>
+
+      <!-- Victory Banner Card -->
+      <div id="victory-card" class="decision-card brass-tray hidden" role="region" aria-label="Game Outcome">
+        <div class="crest-badge">GAME OUTCOME</div>
+        <h2 id="victory-title" class="decision-title">White Wins!</h2>
+        <p id="victory-desc" class="decision-desc">Single Game (+1 pt)</p>
+        <div class="decision-actions">
+          <button id="btn-next-game" type="button" class="action-btn action-btn-primary">
+            ▶ Next Game in Match
+          </button>
+          <button id="btn-reset-match" type="button" class="action-btn action-btn-secondary">
+            ↻ Reset Match Score
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Command Rail (56px Desktop / 64px Mobile Portrait) -->
+      <footer class="bottom-dock command-rail">
+        <button id="btn-roll" type="button" class="action-btn action-btn-gold" aria-label="Roll Dice">
+          🎲 Roll Dice
+        </button>
+
+        <div id="dice-tray-hud" class="dice-tray-hud" aria-label="Current Dice Result">
+          <span class="dice-placeholder">🎲 Ready</span>
+        </div>
+
+        <button id="btn-double" type="button" class="action-btn action-btn-brass" title="Offer Doubling Cube">
+          2× Double
+        </button>
+        <button id="btn-hint" type="button" class="action-btn action-btn-brass" title="Show Move Hint">
+          ✦ Hint
+        </button>
+        <button id="btn-undo" type="button" class="action-btn action-btn-brass" disabled title="Undo Current Turn Moves">
+          ↶ Undo
+        </button>
+      </footer>
+    </div>
+
+    <!-- Native Light-Dismiss Settings & Rules Modal (<dialog closedby="any">) -->
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title" class="salon-dialog">
+      <form method="dialog" class="dialog-form">
+        <div class="dialog-header">
+          <div>
+            <span class="brand-eyebrow">TOURNAMENT CONFIGURATION</span>
+            <h2 id="settings-dialog-title" class="dialog-title">Salon Settings &amp; Rules</h2>
+          </div>
+          <button id="btn-close-settings" type="submit" class="icon-btn" aria-label="Close Settings">
+            ✕
+          </button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="field-row">
+            <label for="select-variant" class="field-label">Game Variant</label>
+            <select id="select-variant" class="salon-select">
+              <option value="classic" selected>Royal Backgammon (Classic)</option>
+              <option value="acey_deucey">Acey-Deucey (Navy / American)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="select-palette" class="field-label">Board Baize &amp; Inlay</label>
+            <select id="select-palette" class="salon-select">
+              <option value="emerald" selected>Royal Emerald &amp; Ruby</option>
+              <option value="sapphire">Monte Carlo Sapphire</option>
+              <option value="bordeaux">Imperial Bordeaux &amp; Jade</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="select-mode" class="field-label">Opponent Mode</label>
+            <select id="select-mode" class="salon-select">
+              <option value="ai" selected>White vs. Salon AI (Black)</option>
+              <option value="pass">2-Player Pass &amp; Play</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="select-difficulty" class="field-label">AI Strength</label>
+            <select id="select-difficulty" class="salon-select">
+              <option value="club" selected>Club Casual</option>
+              <option value="master">Master (Positional + Pip Race)</option>
+              <option value="grandmaster">Grandmaster (Primes, Anchors &amp; Shot Odds)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="select-match-target" class="field-label">Match Length</label>
+            <select id="select-match-target" class="salon-select">
+              <option value="1">1 Point (Single Money Game)</option>
+              <option value="3">3-Point Match</option>
+              <option value="5" selected>5-Point Championship</option>
+              <option value="7">7-Point Championship</option>
+            </select>
+          </div>
+
+          <hr class="dialog-divider" />
+
+          <div class="rules-summary">
+            <h3>Salon Rules &amp; Variants</h3>
+            <ul>
+              <li><strong>Royal Backgammon:</strong> Standard 15-stone formation. White moves <code>24 → 1</code>, Black moves <code>1 → 24</code>. Doubling cube active.</li>
+              <li><strong>Acey-Deucey Variant:</strong> All 15 stones enter from off the board. Roll <code>1-2</code> to choose any double (4 moves) plus earn an extra roll. All doubles grant an extra turn if played. No doubling cube.</li>
+              <li><strong>Movement:</strong> Click any highlighted checker, then select any legal destination ring or bear-off tray.</li>
+              <li><strong>Bar &amp; Blots:</strong> Landing on a lone opponent blot sends it to the central Bar. Hit stones must re-enter before other moves.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button type="submit" class="action-btn action-btn-primary">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+    <script src="/v10-suite.js" defer></script>
+</body>
+</html>

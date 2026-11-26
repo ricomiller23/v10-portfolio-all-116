@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE INTERPRETER | Archive Intelligence Dashboard V10</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./v10-responsive.css" />
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <img src="assets/logo.png" alt="THE INTERPRETER Logo" class="logo">
+                <div class="brand">
+                    <h1>THE INTERPRETER</h1>
+                    <p class="tagline">Forensic Document Intelligence System</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="search-container glass">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="global-search" placeholder="Search entities, tickers, or individuals...">
+                </div>
+                <div class="status-badge">
+                    <span class="pulse"></span>
+                    SYSTEM OPERATIONAL
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="stats-grid">
+                <div class="stat-card glass" id="total-docs-card">
+                    <div class="label">Total Archive Volume</div>
+                    <div class="value" id="stat-total-docs">25,842</div>
+                    <div class="sub">Items scanned across 107 entities</div>
+                </div>
+                <div class="stat-card glass bates-tool" id="bates-range-card">
+                    <div class="label">Bates Range Mapping</div>
+                    <div class="value small">EFTA00009016 — EFTA00039024</div>
+                    <div class="sub">30,009 production pages indexed</div>
+                    <div class="bates-lookup">
+                        <input type="text" id="bates-input" placeholder="Verify Bates # (e.g. EFTA00010000)">
+                        <button id="bates-search-btn">CHECK</button>
+                    </div>
+                    <div id="bates-result" class="bates-result"></div>
+                </div>
+                <div class="stat-card glass" id="entities-card">
+                    <div class="label">Entity Registry</div>
+                    <div class="value">107</div>
+                    <div class="sub">Tickers, Individuals & Legal Classes</div>
+                </div>
+            </section>
+
+            <section class="forensic-overview">
+                <div class="overview-content glass">
+                    <h2>Forensic Coverage Map</h2>
+                    <div class="coverage-list">
+                        <div class="coverage-item" onclick="filterEntities('all')">
+                            <span class="icon">📁</span>
+                            <div>
+                                <h3>Primary Investment Archive</h3>
+                                <p>/Finance/Investment & Trading/BACKUP/</p>
+                            </div>
+                        </div>
+                        <div class="coverage-item" onclick="filterEntities('EFTA')">
+                            <span class="icon">⚖️</span>
+                            <div>
+                                <h3>eDiscovery Production Sets</h3>
+                                <p>VOL00007 & VOL00008 (30,000+ pages)</p>
+                            </div>
+                        </div>
+                        <div class="coverage-item">
+                            <span class="icon">💼</span>
+                            <div>
+                                <h3>Active Legal Projects</h3>
+                                <p>eric case §2255 relief, summary-judgment-v3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="recent-scans glass">
+                    <h2>Entity Registry <span class="count-tag" id="visible-count">107</span></h2>
+                    <div class="ticker-list" id="ticker-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="capabilities glass">
+                <h2>Forensic Capabilities</h2>
+                <div class="caps-grid">
+                    <div class="cap">
+                        <h4>Position Reconstruction</h4>
+                        <p>Complete historical documentation for KSHB, IMUN, AATV, and 45+ others.</p>
+                    </div>
+                    <div class="cap">
+                        <h4>Chain of Custody</h4>
+                        <p>Bates-level tracking across EFTA legal production volumes 00007/00008.</p>
+                    </div>
+                    <div class="cap">
+                        <h4>Entity Relationship Mapping</h4>
+                        <p>Documented connections between Gaines, Mills, Hintzen, and brokerage firms.</p>
+                    </div>
+                    <div class="cap">
+                        <h4>Gap Identification</h4>
+                        <p>Autonomous detection of missing SPA counterparts and ACAT discontinuities.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 THE INTERPRETER | Forensic Agent Layer for Antigravity</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Entity Drill-down -->
+    <div id="entity-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  <script src="./v10-suite.js" defer></script>
+</body>
+</html>

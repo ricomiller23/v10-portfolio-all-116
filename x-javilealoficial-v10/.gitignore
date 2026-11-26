@@ -1,0 +1,10 @@
+*.local
+.DS_Store
+.env
+.env.local
+.next
+.vercel
+dist
+dist-ssr
+node_modules
+out

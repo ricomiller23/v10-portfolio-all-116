@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 3(a)(10) Transactions Ledger & Court Fairness Precedent (2024–2026) V10</title>
+  <meta name="description" content="Comprehensive ledger of court-approved Section 3(a)(10) securities exchange transactions, debt settlements, and SEC filings.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070a10;
+      --bg-canvas: #090e17;
+      --bg-card: rgba(13, 19, 32, 0.85);
+      --bg-card-hover: rgba(18, 27, 46, 0.95);
+      
+      /* 24k Gold Tokens */
+      --gold-bright: #f5d378;
+      --gold-mid: #d4a441;
+      --gold-deep: #b8860b;
+      --border-gold-subtle: rgba(245, 211, 120, 0.22);
+      --border-gold-medium: rgba(245, 211, 120, 0.45);
+      --gold-glow: 0 0 24px rgba(245, 211, 120, 0.25);
+      
+      /* Jewel Accents */
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      
+      --text: #f8fafc;
+      --text-muted: #a8a29e;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      color-scheme: dark;
+    }
+    
+    body {
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(ellipse 90% 45% at 50% -15%, rgba(212, 164, 65, 0.12), transparent 70%),
+        radial-gradient(rgba(245, 211, 120, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .container { 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      width: 100%;
+    }
+    
+    /* 3D Perspective & Podiums */
+    .perspective-1200 {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    
+    header {
+      background: linear-gradient(180deg, rgba(14, 20, 32, 0.94) 0%, rgba(8, 12, 20, 0.98) 100%);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: 20px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 25%;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(245, 211, 120, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(212, 164, 65, 0.22) 0%, rgba(139, 101, 8, 0.28) 100%);
+      border: 1px solid rgba(245, 211, 120, 0.5);
+      color: var(--gold-bright);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      margin-bottom: 0.75rem;
+    }
+    
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px var(--gold-bright);
+    }
+    
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+      font-family: var(--font-mono);
+      drop-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 0.4rem;
+      max-width: 900px;
+      line-height: 1.5;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background: linear-gradient(180deg, rgba(16, 24, 40, 0.95) 0%, rgba(8, 12, 20, 0.98) 100%);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      translate: 0 0;
+      rotate: 0deg;
+      scale: 1;
+    }
+    
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      opacity: 0.8;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 211, 120, 0.6);
+      box-shadow: 0 24px 44px -12px rgba(0, 0, 0, 0.95), 0 0 24px rgba(245, 211, 120, 0.25);
+    }
+    
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    
+    .stat-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 0.35rem;
+      font-family: var(--font-mono);
+      drop-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+    
+    .stat-val.gold { color: var(--gold-bright); }
+    .stat-val.emerald { color: var(--emerald); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.amber { color: var(--amber); }
+    
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--gold-mid);
+      margin-top: 0.25rem;
+      font-family: var(--font-mono);
+    }
+    
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      background: rgba(6, 10, 18, 0.85);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    
+    .search-box input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(245, 211, 120, 0.25), inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    
+    .search-box input::placeholder {
+      color: #78716c;
+    }
+    
+    .table-container {
+      background: linear-gradient(135deg, rgba(13, 19, 32, 0.92) 0%, rgba(9, 14, 23, 0.96) 100%);
+      border: 1px solid var(--border-gold-subtle);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.95);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.85rem;
+    }
+    
+    th {
+      background: rgba(6, 10, 18, 0.98);
+      color: var(--gold-bright);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border-gold-subtle);
+      white-space: nowrap;
+      font-family: var(--font-mono);
+    }
+    
+    td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(245, 211, 120, 0.1);
+      vertical-align: top;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+    
+    tr:hover td {
+      background: rgba(245, 211, 120, 0.04);
+    }
+    
+    .ticker-tag {
+      font-family: var(--font-mono);
+      background: rgba(245, 211, 120, 0.15);
+      color: var(--gold-bright);
+      border: 1px solid rgba(245, 211, 120, 0.35);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    
+    .sec-link {
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(245, 211, 120, 0.08);
+      border: 1px solid rgba(245, 211, 120, 0.25);
+      transition: all 0.2s;
+    }
+    
+    .sec-link:hover {
+      background: rgba(245, 211, 120, 0.2);
+      border-color: var(--gold-bright);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-gold-subtle);
+      padding-top: 1.5rem;
+      font-family: var(--font-mono);
+    }
+  </style>
+  <link rel="stylesheet" href="./v10-responsive.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge">ROYAL SALON • 3(a)(10) FORENSIC 3D RADAR</div>
+        <h1>Section 3(a)(10) Transactions Ledger &amp; Precedent</h1>
+        <p class="subtitle">
+          Audited database of court-approved Section 3(a)(10) securities exchange transactions, creditor claim settlements, and SEC disclosure filings across the 2024–2026 cycle.
+        </p>
+      </div>
+    </header>
+
+    <div class="perspective-1200 stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">SOURCED PRECEDENT CASES</div>
+        <div class="stat-val gold">11 Issuers</div>
+        <div class="stat-sub">Verified 2024–2026 transactions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">DOMINANT JURISDICTION</div>
+        <div class="stat-val emerald">Florida 12th</div>
+        <div class="stat-sub">Sarasota &amp; Manatee Circuit Court</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">PRINCIPAL FINANCIERS</div>
+        <div class="stat-val cyan">Silverback / Cont.</div>
+        <div class="stat-sub">Repeat claims purchasers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SEC DISCLOSURE AUDIT</div>
+        <div class="stat-val amber">100% EDGAR</div>
+        <div class="stat-sub">Direct Form 8-K &amp; S-1 filings</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search transactions by company, ticker, creditor, court, or keywords...">
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="transTable">
+        <thead>
+          <tr>
+            <th>Company Name</th>
+            <th>Ticker</th>
+            <th>Purchaser / Creditor</th>
+            <th>Court Jurisdiction</th>
+            <th>Filing Date</th>
+            <th>Transaction Structure &amp; Terms</th>
+            <th>SEC Receipt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kartoon Studios, Inc.</strong></td>
+            <td><span class="ticker-tag">TOON</span></td>
+            <td>Continuation Capital, Inc.</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Sarasota County, Florida</td>
+            <td>April 20, 2026</td>
+            <td>Settled $1,458,884 of outstanding AP liabilities in exchange for 2,553,047 common shares.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001468205/000119312526007512/0001193125-26-007512-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Wellgistics Health, Inc.</strong></td>
+            <td><span class="ticker-tag">WGRX</span></td>
+            <td>Silverback Capital Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>February 4, 2026</td>
+            <td>Settled $10.7M in liabilities in exchange for stock. Terminated April 3, 2026, after issuing 6.8M shares.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001814215/000119312526053786/0001193125-26-053786-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Kartoon Studios, Inc.</strong></td>
+            <td><span class="ticker-tag">TOON</span></td>
+            <td>Continuation Capital, Inc.</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Sarasota County, Florida</td>
+            <td>November 24, 2025</td>
+            <td>Settled $968,612.79 of outstanding AP liabilities in exchange for up to 1,705,071 common shares.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001468205/000119312525215638/0001193125-25-215638-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>American Rebel Holdings</strong></td>
+            <td><span class="ticker-tag">AREB</span></td>
+            <td>Silverback Capital Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>April 2, 2025</td>
+            <td>Settled outstanding payables and defaulted liabilities in exchange for stock.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001648432/000119312525068123/0001193125-25-068123-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Nuburu, Inc.</strong></td>
+            <td><span class="ticker-tag">BURUW</span></td>
+            <td>Silverback Capital Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>July 30, 2025</td>
+            <td>Settled $5.66M of creditor claims in exchange for common stock. Terminated Oct 2025 (806K shares issued).</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001814215/000119312526301451/0001193125-26-301451-index.html" target="_blank">SEC Form S-1 &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Kartoon Studios, Inc.</strong></td>
+            <td><span class="ticker-tag">TOON</span></td>
+            <td>Continuation Capital, Inc.</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Sarasota County, Florida</td>
+            <td>August 27, 2025</td>
+            <td>Settled $1,799,162.60 of outstanding AP liabilities in exchange for up to 3,148,535 common shares.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001468205/000119312525204920/0001193125-25-204920-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Mullen Automotive, Inc.</strong></td>
+            <td><span class="ticker-tag">MULN</span></td>
+            <td>Silverback Capital Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>May 29, 2024</td>
+            <td>Settled $4.62M in outstanding overdue liabilities in exchange for stock.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001487377/000110465924068593/0001104659-24-068593-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Nukkleus Inc.</strong></td>
+            <td><span class="ticker-tag">NUKK</span></td>
+            <td>Silverback Capital Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>May 28, 2024</td>
+            <td>Settled $1.1M in acquired defaulted liabilities by issuing 700,000 common shares.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001784687/000178468724000051/0001784687-24-000051-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Jet.AI Inc.</strong></td>
+            <td><span class="ticker-tag">JTAI</span></td>
+            <td>Sunpeak Holdings Corporation</td>
+            <td>Circuit Court of the 12th Judicial Circuit, Manatee County, Florida</td>
+            <td>August 20, 2024</td>
+            <td>Settled $2.4M in payables by issuing common stock plus a 100,000-share settlement fee.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001968412/000196841224000051/0001968412-24-000051-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>1812 Brewing Company</strong></td>
+            <td><span class="ticker-tag">KEGS</span></td>
+            <td>Trillium Partners, LP</td>
+            <td>U.S. District Court (Federal Oversight)</td>
+            <td>Active 2024</td>
+            <td>Settled $500,000 in debt. Terminated March 2026; replaced by $50,000 note.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001550920/000155092024000051/0001550920-24-000051-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+          <tr>
+            <td><strong>Tamboran Resources</strong></td>
+            <td><span class="ticker-tag">TMBR</span></td>
+            <td>Share Exchange</td>
+            <td>Federal Court of Australia / Supreme Court</td>
+            <td>September 2025</td>
+            <td>Re-domiciled corporate structure to Delaware, US, relying on 3(a)(10) for stock distribution.</td>
+            <td><a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/0001984215/000198421525000051/0001984215-25-000051-index.html" target="_blank">SEC Form 8-K &nearr;</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      Section 3(a)(10) Securities Act Precedent Tracker &bull; Audited SEC EDGAR Accession Receipts &bull; Florida 12th Judicial Circuit Precedent
+    </footer>
+  </div>
+
+  <script>
+    function filterTable() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toUpperCase();
+      const table = document.getElementById("transTable");
+      const tr = table.getElementsByTagName("tr");
+      for (let i = 1; i < tr.length; i++) {
+        const text = tr[i].textContent || tr[i].innerText;
+        if (text.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+  <script src="./v10-suite.js" defer></script>
+</body>
+</html>

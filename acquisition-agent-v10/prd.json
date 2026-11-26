@@ -1,0 +1,77 @@
+{
+    "project": "ACQUISITION Agent",
+    "description": "Career Displacement & Market Penetration Command Center — a Next.js tactical dashboard that starts empty, accepts a resume upload, scans for matching jobs, and displays scored targets.",
+    "stories": [
+        {
+            "id": 1,
+            "title": "Empty state with centered resume upload",
+            "description": "App opens to a clean empty state with only the ACQUISITION branding and a prominent resume upload drop zone. No targets, no stats, no data until a resume is uploaded.",
+            "acceptance": [
+                "Page loads with no targets visible",
+                "Resume upload drop zone is centered and prominent",
+                "Instructions explain what happens on upload"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 2,
+            "title": "Resume upload triggers full scan pipeline",
+            "description": "When a user drops or selects a resume file, the system immediately begins parsing (extract text, identify skills) then scanning (search job sources) with an animated progress bar. No additional button clicks needed.",
+            "acceptance": [
+                "File drop or click-to-browse triggers the pipeline",
+                "Progress bar animates through phases: upload, parse, scan, score",
+                "Skills are extracted and displayed during scanning",
+                "Pipeline completes in ~5 seconds with results"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 3,
+            "title": "Dashboard populates with matched targets after scan",
+            "description": "After the scan completes, the full dashboard appears: Market Snapshot stats, Prime Targets, Reconnaissance targets, and Automated targets — all based on the scanned resume.",
+            "acceptance": [
+                "Old targets are cleared on each new resume upload",
+                "Market Snapshot stats reflect only the current scan results",
+                "Targets are categorized by priority: HIGH_VALUE, RECONNAISSANCE, AUTOMATED",
+                "Each target card shows Strike Score, metrics, tech stack, and strategy"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 4,
+            "title": "Actual PDF text extraction from uploaded resume",
+            "description": "Instead of simulated parsing, actually read the text content from uploaded PDF/TXT/MD files client-side using pdf.js (for PDFs) or FileReader (for text files). Extract real skills by keyword matching against a skills dictionary.",
+            "acceptance": [
+                "PDF files are parsed client-side using pdf.js",
+                "TXT and MD files are read via FileReader API",
+                "Skills are extracted by matching resume text against a predefined skills dictionary",
+                "Extracted skills replace the hardcoded skill list"
+            ],
+            "status": "done"
+        },
+        {
+            "id": 5,
+            "title": "Dynamic target generation based on extracted skills",
+            "description": "Generate targets dynamically based on the actual skills extracted from the resume, rather than using a static set of mock targets. Match skills to job archetypes and randomize company names, salaries, and distances within realistic ranges.",
+            "acceptance": [
+                "Targets are generated based on the user's actual extracted skills",
+                "Higher skill matches produce higher Strike Scores",
+                "Company names, salaries, and locations vary realistically",
+                "At least 5 targets are generated per scan"
+            ],
+            "status": "in_progress"
+        },
+        {
+            "id": 6,
+            "title": "Resume re-upload resets everything",
+            "description": "When the user uploads a new resume from the results view, the entire dashboard resets and re-scans with the new file. Clean slate every time.",
+            "acceptance": [
+                "Upload zone is visible in results view sidebar",
+                "Dropping a new resume clears all previous targets",
+                "New scan runs from scratch with the new file",
+                "Market stats update to reflect new results only"
+            ],
+            "status": "done"
+        }
+    ]
+}

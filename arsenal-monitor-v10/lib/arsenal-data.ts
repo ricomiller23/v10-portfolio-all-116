@@ -1,0 +1,253 @@
+import { MilitaryExpenditure, ArmsTransfer, GlobalArsenalMetrics } from './types';
+
+export const GLOBAL_ARSENAL_METRICS: GlobalArsenalMetrics = {
+  worldMilitaryExpenditureBillionUsd: 2887,
+  realGrowthPercent: 2.9,
+  consecutiveGrowthYears: 11,
+  topSpenderCountry: "United States",
+  topSpenderSharePercent: 37,
+  natoTargetComplianceCountries: 23,
+  sipriReleaseDate: "2026-04-22"
+};
+
+export const MILITARY_EXPENDITURES: MilitaryExpenditure[] = [
+  {
+    country: "United States",
+    iso: "USA",
+    rank: 1,
+    spendingCurrentBillionUsd: 916.0,
+    spendingConstantBillionUsd: 916.0,
+    gdpSharePercent: 3.4,
+    realChangePercentYoY: 2.3,
+    globalSharePercent: 37.0,
+    source: "SIPRI Milex Database 2026 / US DoD Comptroller",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "China",
+    iso: "CHN",
+    rank: 2,
+    spendingCurrentBillionUsd: 296.0,
+    spendingConstantBillionUsd: 296.0,
+    gdpSharePercent: 1.7,
+    realChangePercentYoY: 6.0,
+    globalSharePercent: 12.0,
+    source: "SIPRI Milex Database (Estimated) / NPC Budget",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Russia",
+    iso: "RUS",
+    rank: 3,
+    spendingCurrentBillionUsd: 109.0,
+    spendingConstantBillionUsd: 109.0,
+    gdpSharePercent: 5.9,
+    realChangePercentYoY: 24.0,
+    globalSharePercent: 4.5,
+    source: "SIPRI Milex Database / Russian MinFin Execution",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "India",
+    iso: "IND",
+    rank: 4,
+    spendingCurrentBillionUsd: 83.6,
+    spendingConstantBillionUsd: 83.6,
+    gdpSharePercent: 2.4,
+    realChangePercentYoY: 4.2,
+    globalSharePercent: 3.4,
+    source: "Union Budget of India / MoD",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Saudi Arabia",
+    iso: "SAU",
+    rank: 5,
+    spendingCurrentBillionUsd: 75.8,
+    spendingConstantBillionUsd: 75.8,
+    gdpSharePercent: 7.1,
+    realChangePercentYoY: 4.3,
+    globalSharePercent: 3.1,
+    source: "Saudi Ministry of Finance",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "United Kingdom",
+    iso: "GBR",
+    rank: 6,
+    spendingCurrentBillionUsd: 74.9,
+    spendingConstantBillionUsd: 74.9,
+    gdpSharePercent: 2.3,
+    realChangePercentYoY: 7.9,
+    globalSharePercent: 3.0,
+    source: "UK Ministry of Defence / HM Treasury",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Germany",
+    iso: "DEU",
+    rank: 7,
+    spendingCurrentBillionUsd: 66.8,
+    spendingConstantBillionUsd: 66.8,
+    gdpSharePercent: 2.1,
+    realChangePercentYoY: 9.0,
+    globalSharePercent: 2.7,
+    source: "Bundesministerium der Verteidigung (Sondervermögen)",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Ukraine",
+    iso: "UKR",
+    rank: 8,
+    spendingCurrentBillionUsd: 64.8,
+    spendingConstantBillionUsd: 64.8,
+    gdpSharePercent: 37.0,
+    realChangePercentYoY: 51.0,
+    globalSharePercent: 2.6,
+    source: "Ministry of Finance of Ukraine / State Budget",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "France",
+    iso: "FRA",
+    rank: 9,
+    spendingCurrentBillionUsd: 61.3,
+    spendingConstantBillionUsd: 61.3,
+    gdpSharePercent: 2.1,
+    realChangePercentYoY: 4.2,
+    globalSharePercent: 2.5,
+    source: "Ministère des Armées (LPM 2024-2030)",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Japan",
+    iso: "JPN",
+    rank: 10,
+    spendingCurrentBillionUsd: 50.2,
+    spendingConstantBillionUsd: 50.2,
+    gdpSharePercent: 1.6,
+    realChangePercentYoY: 11.0,
+    globalSharePercent: 2.0,
+    source: "Japan Ministry of Defense Defense Buildup Plan",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "South Korea",
+    iso: "KOR",
+    rank: 11,
+    spendingCurrentBillionUsd: 47.9,
+    spendingConstantBillionUsd: 47.9,
+    gdpSharePercent: 2.8,
+    realChangePercentYoY: 4.5,
+    globalSharePercent: 1.9,
+    source: "MND Republic of Korea",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  },
+  {
+    country: "Poland",
+    iso: "POL",
+    rank: 12,
+    spendingCurrentBillionUsd: 38.5,
+    spendingConstantBillionUsd: 38.5,
+    gdpSharePercent: 4.2,
+    realChangePercentYoY: 75.0,
+    globalSharePercent: 1.5,
+    source: "Ministry of National Defence Poland / BGK Fund",
+    sourceUrl: "https://www.sipri.org/databases/milex"
+  }
+];
+
+export const ARMS_TRANSFERS: ArmsTransfer[] = [
+  {
+    id: "transfer-dsca-romania-f35",
+    supplierCountry: "United States",
+    recipientCountry: "Romania",
+    weaponSystem: "32 F-35A Lightning II Joint Strike Fighters",
+    category: "AIRCRAFT",
+    unitType: "authorised_value",
+    unitValue: 7200,
+    unitDisplay: "$7,200 Million USD (DSCA Ceiling)",
+    notificationStatus: "NOTIFIED",
+    dscaMandatoryLabel: "Notified — not a concluded sale",
+    announcementDate: "2026-09-13",
+    sourceAgency: "Defense Security Cooperation Agency (DSCA Transmittal 24-91)",
+    sourceUrl: "https://www.dsca.mil",
+    description: "Proposed Foreign Military Sale (FMS) to the Government of Romania of 32 F-35A aircraft, 33 Pratt & Whitney F135 engines, and electronic warfare systems."
+  },
+  {
+    id: "transfer-dsca-israel-f15ia",
+    supplierCountry: "United States",
+    recipientCountry: "Israel",
+    weaponSystem: "50 F-15IA Multirole Fighters & Retrofit Kits",
+    category: "AIRCRAFT",
+    unitType: "authorised_value",
+    unitValue: 18820,
+    unitDisplay: "$18,820 Million USD (DSCA Ceiling)",
+    notificationStatus: "NOTIFIED",
+    dscaMandatoryLabel: "Notified — not a concluded sale",
+    announcementDate: "2026-08-13",
+    sourceAgency: "Defense Security Cooperation Agency (DSCA Transmittal 24-88)",
+    sourceUrl: "https://www.dsca.mil",
+    description: "Proposed sale of 50 new F-15IA aircraft and mid-life update kits for 25 existing Israeli Air Force F-15I airframes."
+  },
+  {
+    id: "transfer-korea-poland-k2",
+    supplierCountry: "South Korea",
+    recipientCountry: "Poland",
+    weaponSystem: "K2 Black Panther Main Battle Tanks",
+    category: "ARMORED_VEHICLES",
+    unitType: "quantity",
+    unitValue: 180,
+    unitDisplay: "180 Physical Tanks",
+    notificationStatus: "DELIVERING",
+    announcementDate: "2026-07-20",
+    sourceAgency: "DAPA / Polish Armament Agency",
+    sourceUrl: "https://www.gov.pl/web/obrona-narodowa",
+    description: "Execution batch of 180 K2 tanks delivered directly from Hyundai Rotem Changwon plant under executive agreement."
+  },
+  {
+    id: "transfer-dsca-turkey-f16",
+    supplierCountry: "United States",
+    recipientCountry: "Turkey",
+    weaponSystem: "40 F-16 Block 70 Fighters + 79 Modernization Kits",
+    category: "AIRCRAFT",
+    unitType: "authorised_value",
+    unitValue: 23000,
+    unitDisplay: "$23,000 Million USD (DSCA Ceiling)",
+    notificationStatus: "CONCLUDED_SALE",
+    announcementDate: "2026-06-05",
+    sourceAgency: "DSCA / Lockheed Martin Contract Execution",
+    sourceUrl: "https://www.dsca.mil",
+    description: "Formal Letter of Offer and Acceptance (LOA) signed following congressional review clearance."
+  },
+  {
+    id: "transfer-france-indonesia-rafale",
+    supplierCountry: "France",
+    recipientCountry: "Indonesia",
+    weaponSystem: "18 Rafale Multirole Fighters (Tranche 3)",
+    category: "AIRCRAFT",
+    unitType: "quantity",
+    unitValue: 18,
+    unitDisplay: "18 Physical Aircraft",
+    notificationStatus: "CONCLUDED_SALE",
+    announcementDate: "2026-01-08",
+    sourceAgency: "Dassault Aviation Corporate Disclosure",
+    sourceUrl: "https://www.dassault-aviation.com",
+    description: "Entry into force of final 18 Rafale batch completing Indonesia's 42-aircraft contract."
+  },
+  {
+    id: "transfer-sipri-us-tiv-2025",
+    supplierCountry: "United States",
+    recipientCountry: "Global Export Portfolio",
+    weaponSystem: "Major Conventional Arms Deliveries (2025)",
+    category: "MISSILES_ARTILLERY",
+    unitType: "tiv",
+    unitValue: 14820,
+    unitDisplay: "14,820 SIPRI TIV",
+    notificationStatus: "COMPLETED",
+    announcementDate: "2026-03-11",
+    sourceAgency: "SIPRI Arms Transfers Database 2026",
+    sourceUrl: "https://www.sipri.org/databases/armstransfers",
+    description: "Volume metric of conventional military equipment transferred by US suppliers, measured in SIPRI Trend-Indicator Values."
+  }
+];

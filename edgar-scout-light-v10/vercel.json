@@ -1,0 +1,29 @@
+{
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "crons": [
+    { "path": "/api/cron/daily-filings",  "schedule": "*/15 * * * *" },
+    { "path": "/api/cron/volume-refresh", "schedule": "0 2 * * *" },
+    { "path": "/api/cron/otc-universe",   "schedule": "0 5 * * 1" }
+  ],
+  "functions": {
+    "app/api/cron/daily-filings/route.ts":  { "maxDuration": 300 },
+    "app/api/cron/volume-refresh/route.ts": { "maxDuration": 300 },
+    "app/api/cron/otc-universe/route.ts":   { "maxDuration": 120 },
+    "app/api/export/route.ts":              { "maxDuration": 60 }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control",          "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma",                 "value": "no-cache" },
+        { "key": "Expires",                "value": "0" },
+        { "key": "X-Frame-Options",        "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy",        "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy",     "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #070a10;
+  --bg-secondary: #0d121d;
+  --bg-card: rgba(13, 18, 29, 0.85);
+  
+  --gold-primary: #f5d378;
+  --gold-secondary: #d4a441;
+  --gold-deep: #b8860b;
+  --gold-glow: rgba(245, 211, 120, 0.28);
+  
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background-color: #070a10 !important;
+  color: #f8fafc;
+  font-family: var(--font-display);
+}
+
+body {
+  background-image: 
+    radial-gradient(circle at 50% -20%, rgba(212, 164, 65, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 10% 20%, rgba(245, 211, 120, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 75%, rgba(184, 134, 11, 0.04) 0%, transparent 45%),
+    linear-gradient(180deg, #070a10 0%, #090d15 100%);
+  background-attachment: fixed;
+}
+
+/* 3D Perspective Physics */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Independent Transform Properties */
+.transform-physics {
+  translate: 0 0;
+  rotate: 0deg;
+  scale: 1;
+  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), rotate 0.25s cubic-bezier(0.16, 1, 0.3, 1), scale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.transform-physics:hover {
+  translate: 0 -2px;
+  scale: 1.01;
+}
+
+/* Royal 3D Panels & Cards */
+.glass-panel, .card-3d {
+  background: linear-gradient(145deg, rgba(16, 22, 35, 0.88) 0%, rgba(9, 13, 21, 0.94) 100%) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 211, 120, 0.2) !important;
+  border-radius: 16px;
+  box-shadow: 
+    0 16px 40px -8px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(245, 211, 120, 0.08),
+    inset 0 1px 0 rgba(245, 211, 120, 0.2) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover, .card-3d:hover {
+  border-color: rgba(245, 211, 120, 0.4) !important;
+  box-shadow: 
+    0 24px 50px -10px rgba(0, 0, 0, 0.85),
+    0 0 20px rgba(245, 211, 120, 0.12),
+    inset 0 1px 0 rgba(245, 211, 120, 0.35) !important;
+}
+
+/* 3D KPI Podium */
+.kpi-podium {
+  background: linear-gradient(135deg, rgba(20, 27, 44, 0.92) 0%, rgba(10, 14, 23, 0.96) 100%) !important;
+  border: 1px solid rgba(245, 211, 120, 0.25) !important;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 211, 120, 0.25);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-podium::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.kpi-podium:hover {
+  border-color: var(--gold-secondary) !important;
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.8), 0 0 16px rgba(245, 211, 120, 0.15);
+  translate: 0 -2px;
+}
+
+/* 3D Gold Action Button */
+.btn-gold-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #070a10 !important;
+  background: linear-gradient(180deg, #fce08c 0%, #d4a441 50%, #b8860b 100%) !important;
+  border: 1px solid #f5d378 !important;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 
+    0 4px 14px rgba(212, 164, 65, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold-3d:hover {
+  background: linear-gradient(180deg, #fff0b8 0%, #e5b652 50%, #c99516 100%) !important;
+  box-shadow: 
+    0 8px 24px rgba(212, 164, 65, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  translate: 0 -1px;
+}
+
+/* Crest Badge */
+.crest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 9999px;
+  background: rgba(245, 211, 120, 0.12);
+  color: #f5d378;
+  border: 1px solid rgba(245, 211, 120, 0.4);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Glow Utilities */
+.glow-gold {
+  box-shadow: 0 0 50px -10px rgba(245, 211, 120, 0.2);
+}
+.glow-blue {
+  box-shadow: 0 0 50px -12px rgba(56, 189, 248, 0.18);
+}
+.glow-purple {
+  box-shadow: 0 0 50px -12px rgba(192, 132, 252, 0.18);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 10, 16, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 211, 120, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 211, 120, 0.45);
+}

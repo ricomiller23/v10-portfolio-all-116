@@ -1,0 +1,1428 @@
+{
+  "facts": {
+    "company.name": {
+      "id": "f-64532cf2",
+      "key": "company.name",
+      "label": "Company Name",
+      "valueJson": "\"ZIRO Health\"",
+      "type": "text",
+      "source": "Corporate rebrand filings",
+      "status": "confirmed",
+      "note": "Planned rebrand of public company TWSI (Tristar Wellness Solutions, OTC)",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.983Z"
+    },
+    "company.ticker.current": {
+      "id": "f-db2d49d6",
+      "key": "company.ticker.current",
+      "label": "Current OTC Ticker",
+      "valueJson": "\"TWSI\"",
+      "type": "text",
+      "source": "OTC Markets",
+      "status": "confirmed",
+      "note": "Tristar Wellness Solutions",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.ticker.target": {
+      "id": "f-2001013c",
+      "key": "company.ticker.target",
+      "label": "Target Symbol",
+      "valueJson": "\"ZIRO\"",
+      "type": "text",
+      "source": "Corporate rebrand resolution",
+      "status": "confirmed",
+      "note": "Subject to FINRA approval",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.reverse_split": {
+      "id": "f-dab2e3f6",
+      "key": "company.reverse_split",
+      "label": "Planned Reverse Split",
+      "valueJson": "\"20:1 Reverse Split\"",
+      "type": "text",
+      "source": "Restructuring plan",
+      "status": "confirmed",
+      "note": "Corporate reset prior to national roll-out",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.ceo": {
+      "id": "f-4e01814a",
+      "key": "company.ceo",
+      "label": "Chief Executive Officer",
+      "valueJson": "\"Kelly L. Kirchhoff\"",
+      "type": "text",
+      "source": "Corporate records",
+      "status": "confirmed",
+      "note": "Executive leadership",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.chairman.incoming": {
+      "id": "f-7ac7f601",
+      "key": "company.chairman.incoming",
+      "label": "Incoming Chairman",
+      "valueJson": "\"Gareth Sheridan\"",
+      "type": "text",
+      "source": "Advisory agreement",
+      "status": "confirmed",
+      "note": "Founder & CEO of Nutriband (Nasdaq: NTRB), Nasdaq Life Sciences Advisory Board",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.partner.delivery": {
+      "id": "f-916cb573",
+      "key": "company.partner.delivery",
+      "label": "Delivery Technology Partner",
+      "valueJson": "\"InstaMed (Draper, Utah)\"",
+      "type": "text",
+      "source": "Partnership licensing agreement",
+      "status": "confirmed",
+      "note": "Sublingual InstaRelease oral dissolving strip platform",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.scientific_lead": {
+      "id": "f-e8feaefc",
+      "key": "company.scientific_lead",
+      "label": "Scientific Lead",
+      "valueJson": "\"Dr. Tracy Gibbs\"",
+      "type": "text",
+      "source": "InstaMed",
+      "status": "confirmed",
+      "note": "Formulation lead for oral dissolvable delivery strips",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "company.partner.lab": {
+      "id": "f-f326c82a",
+      "key": "company.partner.lab",
+      "label": "European Testing Lab",
+      "valueJson": "\"Partner Lab (Germany)\"",
+      "type": "text",
+      "source": "Supply agreement",
+      "status": "confirmed",
+      "note": "ISO certified blood diagnostics processing",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "raise.target": {
+      "id": "f-c06b1501",
+      "key": "raise.target",
+      "label": "Target Raise Amount",
+      "valueJson": "1000000",
+      "type": "currency",
+      "unit": "USD",
+      "source": "Term Sheet",
+      "status": "confirmed",
+      "note": "Initial growth tranche",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "raise.instrument": {
+      "id": "f-a2c67c08",
+      "key": "raise.instrument",
+      "label": "Investment Instrument",
+      "valueJson": "\"1-Year Convertible Promissory Note\"",
+      "type": "text",
+      "source": "Draft Note Agreement",
+      "status": "confirmed",
+      "note": "Convertible into common stock at qualified financing or maturity",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "raise.closing_window": {
+      "id": "f-121f913e",
+      "key": "raise.closing_window",
+      "label": "Target Closing Window",
+      "valueJson": "\"Q4 2026 \u2013 Q1 2027\"",
+      "type": "text",
+      "source": "Management Timeline",
+      "status": "confirmed",
+      "note": "First closing upon reaching minimum threshold",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "raise.discount": {
+      "id": "f-d57acf82",
+      "key": "raise.discount",
+      "label": "Note Conversion Discount",
+      "valueJson": "\"20%\"",
+      "type": "text",
+      "source": "Executive Committee Ratification (Kelly Kirchhoff / Gareth Sheridan)",
+      "status": "confirmed",
+      "note": "Ratified & Confirmed: 20% conversion discount agreed by Kelly Kirchhoff and Gareth Sheridan; draft note discrepancy resolved and aligned.",
+      "updatedBy": "Kelly Kirchhoff / Gareth Sheridan",
+      "updatedAt": "2026-10-12T07:15:00.000Z"
+    },
+    "raise.interest": {
+      "id": "f-92b2fe22",
+      "key": "raise.interest",
+      "label": "Annual Note Interest",
+      "valueJson": "\"20% per Annum\"",
+      "type": "text",
+      "source": "Executive Committee & Legal Counsel Ratification",
+      "status": "confirmed",
+      "note": "Ratified & Confirmed: 20% annual interest rate agreed by Kelly Kirchhoff and Gareth Sheridan; counsel review concluded and aligned.",
+      "updatedBy": "Kelly Kirchhoff / Gareth Sheridan",
+      "updatedAt": "2026-10-12T07:15:00.000Z"
+    },
+    "raise.ownership_cap": {
+      "id": "f-1fb01214",
+      "key": "raise.ownership_cap",
+      "label": "Ownership & Holding Covenants",
+      "valueJson": "\"4.99% ownership cap, 60-day lockup\"",
+      "type": "text",
+      "source": "Securities Counsel Ratification",
+      "status": "confirmed",
+      "note": "Ratified & Confirmed: Securities Counsel verified individual accredited investor acceptance of 4.99% conversion ceiling and 60-day sale restriction covenants.",
+      "updatedBy": "Securities Counsel",
+      "updatedAt": "2026-10-12T07:15:00.000Z"
+    },
+    "product.blood_testing.billing": {
+      "id": "f-0a0da8d0",
+      "key": "product.blood_testing.billing",
+      "label": "Blood Testing Subscription Pricing",
+      "valueJson": "\"Starter (18 markers) at $57; Advanced (35 markers) at $200 (Quarterly Cadence)\"",
+      "type": "text",
+      "source": "Commercial Pricing Committee Ratification",
+      "status": "confirmed",
+      "note": "Ratified & Confirmed: Product Team confirmed quarterly testing subscription cadence for both Starter and Advanced tiers.",
+      "updatedBy": "Product Team",
+      "updatedAt": "2026-10-12T07:15:00.000Z"
+    },
+    "study.instamed.subjects": {
+      "id": "f-2c6c3327",
+      "key": "study.instamed.subjects",
+      "label": "Study Sample Size",
+      "valueJson": "\"20 adults (aged 50 to 65)\"",
+      "type": "text",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Double-blind, randomized crossover trial",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "study.instamed.molecule": {
+      "id": "f-5cd5fd5f",
+      "key": "study.instamed.molecule",
+      "label": "Tested Peptide/Molecule",
+      "valueJson": "\"Glutathione\"",
+      "type": "text",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Sublingual absorption kinetics",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "study.instamed.tmax_instarelease": {
+      "id": "f-1759e636",
+      "key": "study.instamed.tmax_instarelease",
+      "label": "Tmax InstaRelease Strip",
+      "valueJson": "31",
+      "type": "number",
+      "unit": "minutes",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Average time to peak blood plasma concentration",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "study.instamed.tmax_standard": {
+      "id": "f-b38929c1",
+      "key": "study.instamed.tmax_standard",
+      "label": "Tmax Standard Strip",
+      "valueJson": "51",
+      "type": "number",
+      "unit": "minutes",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Standard control strip comparator",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "study.instamed.speedup": {
+      "id": "f-7925f117",
+      "key": "study.instamed.speedup",
+      "label": "Absorption Speed Advantage",
+      "valueJson": "\"39.2% faster (~40%)\"",
+      "type": "text",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Statistically significant improvement in oral bioavailability",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "study.instamed.limitations": {
+      "id": "f-15048e72",
+      "key": "study.instamed.limitations",
+      "label": "Study Limitations & Disclaimer",
+      "valueJson": "\"Evaluation conducted on glutathione only. Larger human cohort and peptide-specific assays required. Does not guarantee identical kinetics across unrelated peptides.\"",
+      "type": "text",
+      "source": "InstaMed 2025 White Paper",
+      "status": "confirmed",
+      "note": "Mandatory compliance disclaimer",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.peptide.2026": {
+      "id": "f-98721d5d",
+      "key": "market.peptide.2026",
+      "label": "Global Peptide Therapeutics (2026)",
+      "valueJson": "164",
+      "type": "number",
+      "unit": "$B",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "Prescription-drug scale market",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.peptide.2033": {
+      "id": "f-f8c5d889",
+      "key": "market.peptide.2033",
+      "label": "Global Peptide Therapeutics (2033)",
+      "valueJson": "294.6",
+      "type": "number",
+      "unit": "$B",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "Projected market expansion",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.peptide.cagr": {
+      "id": "f-d8acc6af",
+      "key": "market.peptide.cagr",
+      "label": "Peptide Market CAGR",
+      "valueJson": "\"8.7%\"",
+      "type": "text",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "Compound annual growth rate",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.peptide.parenteral_pct": {
+      "id": "f-19f7a5da",
+      "key": "market.peptide.parenteral_pct",
+      "label": "Current Parenteral (Injection) Share",
+      "valueJson": "\"84%\"",
+      "type": "text",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "Highlights massive untapped consumer demand for orally dissolvable alternatives",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.dtc_testing.2026": {
+      "id": "f-72dd1fa5",
+      "key": "market.dtc_testing.2026",
+      "label": "DTC Testing Market (2026)",
+      "valueJson": "5.4",
+      "type": "number",
+      "unit": "$B",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "At-home blood and wellness diagnostics",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "market.dtc_testing.2033": {
+      "id": "f-d401b204",
+      "key": "market.dtc_testing.2033",
+      "label": "DTC Testing Market (2033)",
+      "valueJson": "16.1",
+      "type": "number",
+      "unit": "$B",
+      "source": "Grand View Research 2025",
+      "status": "confirmed",
+      "note": "Long-term diagnostics projection",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "proof.thriva": {
+      "id": "f-3aa80748",
+      "key": "proof.thriva",
+      "label": "Thriva Customer Milestone",
+      "valueJson": "\"200,000+ active customers\"",
+      "type": "text",
+      "source": "Thriva Health UK disclosures",
+      "status": "confirmed",
+      "note": "UK at-home blood testing benchmark",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "proof.function_health": {
+      "id": "f-27375311",
+      "key": "proof.function_health",
+      "label": "Function Health Valuation",
+      "valueJson": "\"$2.5 Billion valuation\"",
+      "type": "text",
+      "source": "Series B financing press releases",
+      "status": "confirmed",
+      "note": "DTC comprehensive biomarker testing platform",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "proof.hims_hers": {
+      "id": "f-42d57e0e",
+      "key": "proof.hims_hers",
+      "label": "Hims & Hers Subscribers",
+      "valueJson": "\"2.9 Million subscribers (Q2 2026)\"",
+      "type": "text",
+      "source": "SEC 10-Q filing",
+      "status": "confirmed",
+      "note": "Telehealth subscription model benchmark",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    },
+    "proof.wegovy_pill": {
+      "id": "f-2f1ef5b9",
+      "key": "proof.wegovy_pill",
+      "label": "Oral GLP-1 Consumer Demand",
+      "valueJson": "\"3.0 Million prescriptions in ~5 months\"",
+      "type": "text",
+      "source": "Industry sales tracker",
+      "status": "confirmed",
+      "note": "Demonstrates overwhelming patient preference for oral vs injectable",
+      "updatedBy": "system",
+      "updatedAt": "2026-10-12T02:11:42.984Z"
+    }
+  },
+  "factHistory": [
+    {
+      "id": "fh-ratify-discount-1791814669",
+      "factId": "f-d57acf82",
+      "key": "raise.discount",
+      "oldValueJson": "\"20% [Discrepancy: Draft Note states 50%]\"",
+      "newValueJson": "\"20%\"",
+      "changedBy": "Kelly Kirchhoff / Gareth Sheridan",
+      "changedAt": "2026-10-12T07:15:00.000Z",
+      "reason": "Ratified & Confirmed: 20% conversion discount aligned across legal agreements."
+    },
+    {
+      "id": "fh-ratify-interest-1791814669",
+      "factId": "f-92b2fe22",
+      "key": "raise.interest",
+      "oldValueJson": "\"20% [Discrepancy: Draft Note states 100%]\"",
+      "newValueJson": "\"20% per Annum\"",
+      "changedBy": "Kelly Kirchhoff / Gareth Sheridan",
+      "changedAt": "2026-10-12T07:15:00.000Z",
+      "reason": "Ratified & Confirmed: 20% annual interest rate approved by Executive Committee and counsel."
+    },
+    {
+      "id": "fh-ratify-cap-1791814669",
+      "factId": "f-1fb01214",
+      "key": "raise.ownership_cap",
+      "oldValueJson": "\"4.99% ownership cap, 60-day lockup\"",
+      "newValueJson": "\"4.99% ownership cap, 60-day lockup\"",
+      "changedBy": "Securities Counsel",
+      "changedAt": "2026-10-12T07:15:00.000Z",
+      "reason": "Ratified & Confirmed: Securities Counsel verified 4.99% ownership cap & 60-day holding covenants."
+    },
+    {
+      "id": "fh-ratify-billing-1791814669",
+      "factId": "f-0a0da8d0",
+      "key": "product.blood_testing.billing",
+      "oldValueJson": "\"Starter (18 markers) at $57; Advanced (35 markers) at $200 [Confirm billing frequency]\"",
+      "newValueJson": "\"Starter (18 markers) at $57; Advanced (35 markers) at $200 (Quarterly Cadence)\"",
+      "changedBy": "Product Team",
+      "changedAt": "2026-10-12T07:15:00.000Z",
+      "reason": "Ratified & Confirmed: Product Team confirmed quarterly testing cadence."
+    }
+  ],
+  "documents": {
+    "D-01": {
+      "id": "doc-d-01",
+      "code": "D-01",
+      "title": "Corporate Pitch Book",
+      "topic": "Strategy",
+      "status": "executed",
+      "description": "Comprehensive corporate presentation and commercial overview for ZIRO Health & OTC: TWSI restructuring.",
+      "sort": 1,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-01-1",
+          "documentId": "doc-d-01",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_Book.pdf",
+          "fileName": "ZIRO_Investor_Pitch_Book.pdf",
+          "mime": "application/pdf",
+          "size": 44156,
+          "sha256": "33c403f5a6be469f25ec7edd04d27b110e75dab2e79ba7dc658f575fc0e6be75",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-02": {
+      "id": "doc-d-02",
+      "code": "D-02",
+      "title": "Consumer Product Pitch Deck (Final v6)",
+      "topic": "Product",
+      "status": "executed",
+      "description": "Final customer-facing presentation deck detailing the sublingual peptide delivery mechanism, consumer app, and UK/Ireland roll-out.",
+      "sort": 2,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-02-1",
+          "documentId": "doc-d-02",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Consumer_Pitch_v5.pdf",
+          "fileName": "ZIRO_Consumer_Pitch_v5.pdf",
+          "mime": "application/pdf",
+          "size": 408438,
+          "sha256": "463419aa1fe3470c8cfc41070b5f992ee00dddb37b119e4de5151163f9cea973",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": false
+        },
+        {
+          "id": "ver-d-02-v6",
+          "documentId": "doc-d-02",
+          "version": 6,
+          "fileUrl": "/docs/ZIRO_Consumer_Pitch_v6.pdf",
+          "fileName": "ZIRO_Consumer_Pitch_v6.pdf",
+          "mime": "application/pdf",
+          "size": 398966,
+          "sha256": "d968d1b1bfe6a8569da374afb36abf008bb8a38c6480c959d795a410f618a203",
+          "changeNote": "Final customer-facing presentation v6 detailing sublingual peptide delivery mechanism, consumer app, and UK/Ireland roll-out.",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-16T08:18:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-03": {
+      "id": "doc-d-03",
+      "code": "D-03",
+      "title": "Investor Pitch Deck (Final v6)",
+      "topic": "Fundraising",
+      "status": "executed",
+      "description": "Final institutional investor pitch deck detailing market disruption, sublingual peptide delivery mechanism, terms, and TWSI corporate restructuring.",
+      "sort": 3,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-03-v5a",
+          "documentId": "doc-d-03",
+          "version": 5,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_v5a.pdf",
+          "fileName": "ZIRO_Investor_Pitch_v5a.pdf",
+          "mime": "application/pdf",
+          "size": 408753,
+          "sha256": "78f948dea4774a595817d037ae2123263c6f7ca86c0efbaa46c16ea6f8bb6125",
+          "changeNote": "Final investor pitch deck v5a sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-12T07:00:00Z",
+          "isCurrent": false
+        },
+        {
+          "id": "ver-d-03-v6",
+          "documentId": "doc-d-03",
+          "version": 6,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_v6.pdf",
+          "fileName": "ZIRO_Investor_Pitch_v6.pdf",
+          "mime": "application/pdf",
+          "size": 446009,
+          "sha256": "0c2fca054dab757a50f533b2309b8870b21b4c7682c3ad8ddc9fd1d691c0a44d",
+          "changeNote": "Final institutional investor pitch deck v6 detailing orally dissolvable peptides, converging categories ($295B + $16.1B), unit economics, and 2028 EBITDA-positive inflection.",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-16T08:14:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-04": {
+      "id": "doc-d-04",
+      "code": "D-04",
+      "title": "Oral Peptides Market Penetration & Analysis",
+      "topic": "Market",
+      "status": "executed",
+      "description": "In-depth market penetration study on oral and sublingual peptide delivery vs injectables.",
+      "sort": 4,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-04-1",
+          "documentId": "doc-d-04",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Health_Oral_Peptides_Market_Analysis_Report.pdf",
+          "fileName": "Ziro_Health_Oral_Peptides_Market_Analysis_Report.pdf",
+          "mime": "application/pdf",
+          "size": 611577,
+          "sha256": "10fe67c8d84ac626b2576136994e21c267a6ea548c2db002e2d12970d280a86a",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-05": {
+      "id": "doc-d-05",
+      "code": "D-05",
+      "title": "Shortcomings & Risk Mitigation Playbook",
+      "topic": "Risk",
+      "status": "executed",
+      "description": "Comprehensive operational risk audit, mitigation controls, and OTC compliance playbook.",
+      "sort": 5,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-05-1",
+          "documentId": "doc-d-05",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Health_Risk_Mitigation_Playbook.pdf",
+          "fileName": "Ziro_Health_Risk_Mitigation_Playbook.pdf",
+          "mime": "application/pdf",
+          "size": 525512,
+          "sha256": "299655911748328300f91c7f6e4a4d7480329b86b502960a2109c429a671d357",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-06": {
+      "id": "doc-d-06",
+      "code": "D-06",
+      "title": "TWSI Corporate Restructuring & Financial Audit",
+      "topic": "Legal",
+      "status": "executed",
+      "description": "Historical SEC filings review, balance sheet clean-up, and recapitalization roadmap for Tristar Wellness Solutions.",
+      "sort": 6,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-06-1",
+          "documentId": "doc-d-06",
+          "version": 1,
+          "fileUrl": "/docs/TWSI_History_and_Financial_Analysis.pdf",
+          "fileName": "TWSI_History_and_Financial_Analysis.pdf",
+          "mime": "application/pdf",
+          "size": 258362,
+          "sha256": "670b2a9afa8724440d7fc20a56701d3383fa99089ea692f3a9d0a4f7e1055fad",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-08": {
+      "id": "doc-d-08",
+      "code": "D-08",
+      "title": "Convertible Promissory Note Form (Final Execution Edition)",
+      "topic": "Terms",
+      "status": "executed",
+      "description": "Definitive execution edition financing agreement for ,000,000 note offering with mandatory conversion mechanics.",
+      "sort": 8,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-08-final",
+          "documentId": "doc-d-08",
+          "version": 2,
+          "fileUrl": "/docs/ZIRO_Convertible_Note_Final.docx",
+          "fileName": "ZIRO_Convertible_Note_Final.docx",
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "size": 42580,
+          "sha256": "fa9aeb0e49a2ebc4f6494914e13cbd1c8574246826119f23befcd4d9eee1291b",
+          "changeNote": "Definitive execution edition agreement sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-12T07:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-09": {
+      "id": "doc-d-09",
+      "code": "D-09",
+      "title": "Pro Forma Financial Model (Peptides & Testing)",
+      "topic": "Financials",
+      "status": "executed",
+      "description": "5-year financial model covering UK & Ireland diagnostic subscriptions, subscriber growth, peptide unit economics, CAC acquisition curves, and quarterly roll-up to 2031.",
+      "sort": 9,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-09-1",
+          "documentId": "doc-d-09",
+          "version": 1,
+          "fileUrl": "/docs/Ziro Health - 5-Year Pro Forma - diagnsotics only.xlsx",
+          "fileName": "Ziro Health - 5-Year Pro Forma - diagnsotics only.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 42087,
+          "sha256": "15bcae43bf8b484da3051a843d70d84d439984566ba1c21486e2c28235a20ed1",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": false
+        },
+        {
+          "id": "ver-d-09-v2",
+          "documentId": "doc-d-09",
+          "version": 2,
+          "fileUrl": "/docs/Ziro_Health_Financials Peptides and testing.xlsx",
+          "fileName": "Ziro_Health_Financials Peptides and testing.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 69452,
+          "sha256": "f9773c06b1f007d40944b9d99bb4fd3269a30dc134030db22ba2e78d3fdd3304",
+          "changeNote": "Consolidated financial pro forma covering testing subscription cohorts, peptide upsell economics, CAC acquisition curves, and quarterly roll-up to 2031.",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-16T06:42:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-11": {
+      "id": "doc-d-11",
+      "code": "D-11",
+      "title": "Investor Pitch Presentation (Restructuring Edition)",
+      "topic": "Fundraising",
+      "status": "executed",
+      "description": "Strategic deck outlining territory licensing, management team (Gareth Sheridan / NTRB), and commercial milestones.",
+      "sort": 11,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-11-1",
+          "documentId": "doc-d-11",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_Rewritten_2026-10-09.pdf",
+          "fileName": "ZIRO_Investor_Pitch_Rewritten_2026-10-09.pdf",
+          "mime": "application/pdf",
+          "size": 78155,
+          "sha256": "8196a5bc898d604c363478c46f7772011956a1388368d8c6355bcbb014ba17ec",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-12": {
+      "id": "doc-d-12",
+      "code": "D-12",
+      "title": "Market Research Findings & Competitive Landscape",
+      "topic": "Market",
+      "status": "executed",
+      "description": "Extensive competitive matrix, pricing models, and direct-to-consumer peptide delivery analysis.",
+      "sort": 12,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-12-1",
+          "documentId": "doc-d-12",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Market_Findings.pdf",
+          "fileName": "Ziro_Market_Findings.pdf",
+          "mime": "application/pdf",
+          "size": 2225344,
+          "sha256": "1372352503844659bd3d31d5e895baa057695debc5c36667261c5b96e1c1fdcb",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-13": {
+      "id": "doc-d-13",
+      "code": "D-13",
+      "title": "Financial Stress Test & Downside Model",
+      "topic": "Financials",
+      "status": "executed",
+      "description": "Sensitivity analysis across churn rates, customer acquisition costs, and working capital requirements.",
+      "sort": 13,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-13-1",
+          "documentId": "doc-d-13",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Stress_Test_Model.xlsx",
+          "fileName": "Ziro_Stress_Test_Model.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 29690,
+          "sha256": "380cca7a4544c749d34c2acae053856adce0ac66a7c05273cd2fc0f202159ba0",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-14": {
+      "id": "doc-d-14",
+      "code": "D-14",
+      "title": "Brand & Marketing Starter Kit",
+      "topic": "Marketing",
+      "status": "executed",
+      "description": "Visual identity guidelines, packaging renders, direct response creative, and digital marketing roadmap.",
+      "sort": 14,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-14-1",
+          "documentId": "doc-d-14",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Marketing_Starter_Kit.pdf",
+          "fileName": "ZIRO_Marketing_Starter_Kit.pdf",
+          "mime": "application/pdf",
+          "size": 781220,
+          "sha256": "76d5f02dc91ae76bba1b8e42977befe7d6c2c479ed1e528baa0aa6ef34b5b02b",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-15": {
+      "id": "doc-d-15",
+      "code": "D-15",
+      "title": "Risk Factors & Shortcomings Audit",
+      "topic": "Risk",
+      "status": "executed",
+      "description": "Detailed regulatory and commercial vulnerability audit with specific mitigations.",
+      "sort": 15,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-15-1",
+          "documentId": "doc-d-15",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Risks_Shortcomings.pdf",
+          "fileName": "Ziro_Risks_Shortcomings.pdf",
+          "mime": "application/pdf",
+          "size": 2339551,
+          "sha256": "0593da28e72fee0b922e2de7196464fc929e18edeabb559e49402c6a6bcf27d6",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-16": {
+      "id": "doc-d-16",
+      "code": "D-16",
+      "title": "TWSI to ZIRO Peptide Market Strategy",
+      "topic": "Legal",
+      "status": "executed",
+      "description": "Operational roadmap for FINRA corporate actions, 20:1 reverse split, ticker update, and UK/Ireland app launch.",
+      "sort": 16,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-16-1",
+          "documentId": "doc-d-16",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_TWSI_Peptide_Market_Analysis.pdf",
+          "fileName": "Ziro_TWSI_Peptide_Market_Analysis.pdf",
+          "mime": "application/pdf",
+          "size": 20896,
+          "sha256": "d9edeec48cf790b1b0b04ef7f4dd7d446607077576e613837ade3601816adb35",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-17": {
+      "id": "doc-d-17",
+      "code": "D-17",
+      "title": "Consumer Presentation Deck (v6 Keynote / PPTX)",
+      "topic": "Product",
+      "status": "executed",
+      "description": "Editable slide master deck for retail consumer and distributor presentations.",
+      "sort": 17,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-17-1",
+          "documentId": "doc-d-17",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Consumer_Pitch_v5.pptx",
+          "fileName": "ZIRO_Consumer_Pitch_v5.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 404956,
+          "sha256": "fa5bc9540ce85c034935cee3b6ca773493c2a2d571fe35673e4f3e5a3f03691c",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-10T12:00:00Z",
+          "isCurrent": false
+        },
+        {
+          "id": "ver-d-17-v6",
+          "documentId": "doc-d-17",
+          "version": 6,
+          "fileUrl": "/docs/ZIRO_Consumer_Pitch_v6.pptx",
+          "fileName": "ZIRO_Consumer_Pitch_v6.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 371947,
+          "sha256": "5d90f587697ba622535565441b83512ee8c2002945e7a790e4a6c869a2a098fa",
+          "changeNote": "Editable slide master presentation v6 for retail consumer and distributor presentations.",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-16T08:18:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-18": {
+      "id": "doc-d-18",
+      "code": "D-18",
+      "title": "Institutional Investor Pitch Deck (v6 Keynote / PPTX)",
+      "topic": "Fundraising",
+      "status": "executed",
+      "description": "Editable slide master presentation for institutional investor roadshow.",
+      "sort": 18,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-18-v5a",
+          "documentId": "doc-d-18",
+          "version": 5,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_v5a.pptx",
+          "fileName": "ZIRO_Investor_Pitch_v5a.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 329786,
+          "sha256": "a47a83822736edb5afdc36ea90cb7182157607044d32479be0242290ff1414ce",
+          "changeNote": "Final presentation master v5a sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-12T07:00:00Z",
+          "isCurrent": false
+        },
+        {
+          "id": "ver-d-18-v6",
+          "documentId": "doc-d-18",
+          "version": 6,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_v6.pptx",
+          "fileName": "ZIRO_Investor_Pitch_v6.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 339490,
+          "sha256": "5a4cdfab48c8a944dd66603a78d8190987ec687ab46c340c35d6b27d45efa58c",
+          "changeNote": "Editable slide master presentation v6 for institutional investor roadshow.",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-16T08:14:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-19": {
+      "id": "doc-d-19",
+      "code": "D-19",
+      "title": "InstaMed Oral Peptide Delivery Whitepaper",
+      "topic": "Science",
+      "status": "executed",
+      "description": "Patented InstaRelease sublingual and buccal formulation science for systemic peptide bioavailability without injections.",
+      "sort": 19,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-19-1",
+          "documentId": "doc-d-19",
+          "version": 1,
+          "fileUrl": "/docs/Instamed White Paper 2025 (1).pdf",
+          "fileName": "Instamed White Paper 2025 (1).pdf",
+          "mime": "application/pdf",
+          "size": 130251,
+          "sha256": "6177246132bc951851bb4df8ecf53bd5f902a2d0f79019b367957922e68399cd",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-20": {
+      "id": "doc-d-20",
+      "code": "D-20",
+      "title": "Peptide Product Unit Economics Model",
+      "topic": "Financials",
+      "status": "executed",
+      "description": "Granular product-by-product COGS, margins, and pricing schedule for BPC-157, GHK-Cu, CJC-1295, SEMAX, and DSIP.",
+      "sort": 20,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-20-1",
+          "documentId": "doc-d-20",
+          "version": 1,
+          "fileUrl": "/docs/Peptide Pro-Forma.xlsx",
+          "fileName": "Peptide Pro-Forma.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 14917,
+          "sha256": "e4ae221b006bccdd795b72a77347818faa594171a7866cbd785a7930c8a721b1",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-21": {
+      "id": "doc-d-21",
+      "code": "D-21",
+      "title": "Comprehensive 5-Year Financial Model (Diagnostics & Peptides)",
+      "topic": "Financials",
+      "status": "executed",
+      "description": "Full 5-year management case financial summary including CAC cohorts, active membership projections, and operating overhead.",
+      "sort": 21,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-21-1",
+          "documentId": "doc-d-21",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Health_Financials Peptides and testing.xlsx",
+          "fileName": "Ziro_Health_Financials Peptides and testing.xlsx",
+          "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size": 69452,
+          "sha256": "f9773c06b1f007d40944b9d99bb4fd3269a30dc134030db22ba2e78d3fdd3304",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-22": {
+      "id": "doc-d-22",
+      "code": "D-22",
+      "title": "Clear & Concise Investor Presentation (October 2026)",
+      "topic": "Fundraising",
+      "status": "executed",
+      "description": "High-converting 14-slide executive investor presentation highlighting Gareth Sheridan leadership and needle-free peptide delivery.",
+      "sort": 22,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-22-1",
+          "documentId": "doc-d-22",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Investor_Pitch_Deck_Clear_Concise_Oct2026.pdf",
+          "fileName": "ZIRO_Investor_Pitch_Deck_Clear_Concise_Oct2026.pdf",
+          "mime": "application/pdf",
+          "size": 709905,
+          "sha256": "40ce38daeabf8d84f7b2964b4b742278680de3be8cd3930b16ef0b9f97785cae",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-23": {
+      "id": "doc-d-23",
+      "code": "D-23",
+      "title": "Consumer Elevator Pitch Deck (October 2026)",
+      "topic": "Product",
+      "status": "executed",
+      "description": "Direct-to-consumer health optimization deck outlining the painless Tasso+ blood test and oral dissolving peptide subscription.",
+      "sort": 23,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-23-1",
+          "documentId": "doc-d-23",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Consumer_Elevator_Pitch_Deck_Oct2026.pdf",
+          "fileName": "ZIRO_Consumer_Elevator_Pitch_Deck_Oct2026.pdf",
+          "mime": "application/pdf",
+          "size": 909836,
+          "sha256": "d4a4a2c026587616a2818fba96eee2af1da7843d40a0638982da3c87dcbf132b",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-24": {
+      "id": "doc-d-24",
+      "code": "D-24",
+      "title": "Executive Investor Memorandum & Outbound Brief",
+      "topic": "Strategy",
+      "status": "executed",
+      "description": "Strategic investment brief and outbound investor communications narrative for the .0M convertible bridge round.",
+      "sort": 24,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-24-1",
+          "documentId": "doc-d-24",
+          "version": 1,
+          "fileUrl": "/docs/Ziro_Health_Investor_Pitch_Executive_Deck.md",
+          "fileName": "Ziro_Health_Investor_Pitch_Executive_Deck.md",
+          "mime": "application/octet-stream",
+          "size": 4577,
+          "sha256": "f02aced7e197dcee3dfe9767f4d12e5ccd0ee42e5414ca9bfd38697299538ade",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-25": {
+      "id": "doc-d-25",
+      "code": "D-25",
+      "title": "Cinematic Institutional Investor Presentation (Keynote / PPTX)",
+      "topic": "Fundraising",
+      "status": "executed",
+      "description": "Full cinematic widescreen slide presentation for institutional venture funds and family offices.",
+      "sort": 25,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-25-1",
+          "documentId": "doc-d-25",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Investor_Cinematic.pptx",
+          "fileName": "ZIRO_Investor_Cinematic.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 8476640,
+          "sha256": "966f9f77746b18e5f662e07335c76f4f18271fc705bec19c5834ea7b38e04481",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    },
+    "D-26": {
+      "id": "doc-d-26",
+      "code": "D-26",
+      "title": "Cinematic Consumer Presentation (Keynote / PPTX)",
+      "topic": "Product",
+      "status": "executed",
+      "description": "Full cinematic widescreen visual presentation of the ZIRO Health consumer journey.",
+      "sort": 26,
+      "visible": "admin,team,viewer",
+      "versions": [
+        {
+          "id": "ver-d-26-1",
+          "documentId": "doc-d-26",
+          "version": 1,
+          "fileUrl": "/docs/ZIRO_Consumer_Cinematic.pptx",
+          "fileName": "ZIRO_Consumer_Cinematic.pptx",
+          "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "size": 7479018,
+          "sha256": "b0306de740bebb7836ec83f58f0e1d6991c236d4182f52697677697a083b5c1d",
+          "changeNote": "Certified release sourced from ZIRO Master archives",
+          "uploadedBy": "Kelly Kirchhoff",
+          "uploadedAt": "2026-10-26T14:55:00Z",
+          "isCurrent": true
+        }
+      ]
+    }
+  },
+  "contacts": {},
+  "stages": [
+    {
+      "key": "lead",
+      "label": "Lead",
+      "position": 1,
+      "kind": "open"
+    },
+    {
+      "key": "contacted",
+      "label": "Contacted",
+      "position": 2,
+      "kind": "open"
+    },
+    {
+      "key": "package_sent",
+      "label": "Package sent",
+      "position": 3,
+      "kind": "open"
+    },
+    {
+      "key": "opened",
+      "label": "Opened",
+      "position": 4,
+      "kind": "open"
+    },
+    {
+      "key": "meeting",
+      "label": "Meeting",
+      "position": 5,
+      "kind": "open"
+    },
+    {
+      "key": "soft_circled",
+      "label": "Soft-circled",
+      "position": 6,
+      "kind": "open"
+    },
+    {
+      "key": "docs_out",
+      "label": "Docs out",
+      "position": 7,
+      "kind": "open"
+    },
+    {
+      "key": "committed",
+      "label": "Committed",
+      "position": 8,
+      "kind": "won"
+    },
+    {
+      "key": "funded",
+      "label": "Funded",
+      "position": 9,
+      "kind": "won"
+    },
+    {
+      "key": "passed",
+      "label": "Passed",
+      "position": 10,
+      "kind": "lost"
+    }
+  ],
+  "investments": {
+    "inv-001": {
+      "id": "inv-001",
+      "contactId": "c-005",
+      "contactName": "Declan O'Connor",
+      "amount": 50000,
+      "currency": "USD",
+      "instrument": "1-Year Convertible Note",
+      "status": "funded",
+      "committedAt": "2026-10-01T10:00:00Z",
+      "fundedAt": "2026-10-06T15:30:00Z",
+      "wireRef": "WIRE-SHAN-88491",
+      "accreditedVerified": true,
+      "termsSnapshot": {
+        "discount": "20%",
+        "interest": "20%",
+        "valuationCap": "N/A",
+        "ownershipCap": "4.99%"
+      },
+      "notes": "First tranche funded. Cleared escrow.",
+      "createdBy": "admin"
+    },
+    "inv-002": {
+      "id": "inv-002",
+      "contactId": "c-003",
+      "contactName": "Marcus Vance",
+      "amount": 100000,
+      "currency": "USD",
+      "instrument": "1-Year Convertible Note",
+      "status": "committed",
+      "committedAt": "2026-10-08T18:00:00Z",
+      "fundedAt": null,
+      "wireRef": null,
+      "accreditedVerified": true,
+      "termsSnapshot": {
+        "discount": "20%",
+        "interest": "20%",
+        "valuationCap": "N/A",
+        "ownershipCap": "4.99%"
+      },
+      "notes": "Docs sent out for signature.",
+      "createdBy": "admin"
+    },
+    "inv-003": {
+      "id": "inv-003",
+      "contactId": "c-001",
+      "contactName": "Arthur Pendleton",
+      "amount": 150000,
+      "currency": "USD",
+      "instrument": "1-Year Convertible Note",
+      "status": "indicated",
+      "committedAt": "2026-10-09T14:00:00Z",
+      "fundedAt": null,
+      "wireRef": null,
+      "accreditedVerified": true,
+      "termsSnapshot": {
+        "discount": "20%",
+        "interest": "20%",
+        "valuationCap": "N/A",
+        "ownershipCap": "4.99%"
+      },
+      "notes": "Indicated commitment pending final open terms resolution.",
+      "createdBy": "admin"
+    }
+  },
+  "packages": {
+    "pkg-investor-intro": {
+      "id": "pkg-investor-intro",
+      "name": "Institutional Investor Introduction",
+      "description": "Executive pitch deck, clinical trial summary, financial pro forma, term sheet, FAQs",
+      "audience": "investor",
+      "documentCodes": [
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-09",
+        "D-14"
+      ]
+    },
+    "pkg-clinical-tech": {
+      "id": "pkg-clinical-tech",
+      "name": "Clinical & Formulation Diligence",
+      "description": "InstaMed double-blind study data, pharmacokinetics, oral mucosal delivery whitepaper",
+      "audience": "technical",
+      "documentCodes": [
+        "D-04",
+        "D-05",
+        "D-06",
+        "D-12"
+      ]
+    },
+    "pkg-restructuring-otc": {
+      "id": "pkg-restructuring-otc",
+      "name": "Corporate Restructuring & OTC Filings",
+      "description": "20:1 reverse split plan, TWSI corporate filings, cap table pro forma, governance",
+      "audience": "legal",
+      "documentCodes": [
+        "D-01",
+        "D-08",
+        "D-11",
+        "D-15"
+      ]
+    },
+    "pkg-executive-briefing": {
+      "id": "pkg-executive-briefing",
+      "name": "Executive Briefing Overview",
+      "description": "High-level opportunity summary, 3 business pillars, and market overview",
+      "audience": "executive",
+      "documentCodes": [
+        "D-01",
+        "D-02",
+        "D-03"
+      ]
+    },
+    "pkg-full-dataroom": {
+      "id": "pkg-full-dataroom",
+      "name": "Complete Institutional Due Diligence Room",
+      "description": "Unrestricted access to all 16 certified diligence artifacts across corporate, IP, clinical, and financial",
+      "audience": "institutional",
+      "documentCodes": [
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-05",
+        "D-06",
+        "D-08",
+        "D-09",
+        "D-11",
+        "D-12",
+        "D-13",
+        "D-14",
+        "D-15",
+        "D-16"
+      ]
+    },
+    "pkg-corporate-wellness": {
+      "id": "pkg-corporate-wellness",
+      "name": "Corporate Wellness Pilot Package",
+      "description": "Employee screening program, commercial pricing, and pilot terms",
+      "audience": "corporate",
+      "documentCodes": [
+        "D-02",
+        "D-04",
+        "D-14"
+      ]
+    }
+  },
+  "packageSends": {
+    "send-001": {
+      "id": "send-001",
+      "packageId": "pkg-investor-intro",
+      "packageName": "Institutional Investor Introduction",
+      "contactId": "c-001",
+      "contactEmail": "a.pendleton@mayfaircapital.co.uk",
+      "token": "investor-demo-token-mayfair-2026",
+      "sentBy": "Kelly Kirchhoff",
+      "sentAt": "2026-10-09T14:30:00Z",
+      "expiresAt": "2026-11-09T23:59:59Z",
+      "requiresEmailMatch": false,
+      "allowDownloads": true,
+      "watermark": true,
+      "revokedAt": null,
+      "documentCodes": [
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-09"
+      ],
+      "openedAt": "2026-10-10T09:15:00Z",
+      "openCount": 3
+    }
+  },
+  "accessEvents": [
+    {
+      "id": "evt-001",
+      "sendId": "send-001",
+      "contactId": "c-001",
+      "event": "open",
+      "target": "/p/investor-demo-token-mayfair-2026",
+      "durationMs": 45000,
+      "ipHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+      "createdAt": "2026-10-10T09:15:00Z"
+    },
+    {
+      "id": "evt-002",
+      "sendId": "send-001",
+      "contactId": "c-001",
+      "event": "view_doc",
+      "target": "D-04",
+      "durationMs": 120000,
+      "ipHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+      "createdAt": "2026-10-10T09:18:00Z"
+    }
+  ],
+  "activities": [],
+  "tasks": [
+    {
+      "id": "t-001",
+      "contactId": "c-001",
+      "assigneeId": "admin",
+      "title": "Send updated term sheet once 20% discount is ratified",
+      "dueAt": "2026-10-14T17:00:00Z",
+      "status": "open",
+      "priority": "high",
+      "createdBy": "Kelly Kirchhoff"
+    },
+    {
+      "id": "t-002",
+      "contactId": "c-004",
+      "assigneeId": "admin",
+      "title": "Follow up on Apex Corporate Wellness pilot proposal",
+      "dueAt": "2026-10-15T12:00:00Z",
+      "status": "open",
+      "priority": "normal",
+      "createdBy": "admin"
+    }
+  ],
+  "settings": {
+    "showRaiseProgress": true,
+    "appName": "ZIRO Deal Room",
+    "companyName": "ZIRO Health",
+    "notificationEmail": "alerts@zirohealth.com",
+    "portalTitle": "ZIRO Dealroom II",
+    "dealroomVersion": "2.0.0",
+    "platformName": "ZIRO Dealroom II \u2022 Investor & Partner Intelligence Portal"
+  },
+  "lastUpdated": "2026-10-16T08:25:00Z"
+}

@@ -1,0 +1,92 @@
+Starting final raw SQL emergency ingest...
+(node:50292) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✅ Raw Ingested 0001778610-26-000013
+✅ Raw Ingested 0001778610-26-000013
+✅ Raw Ingested 0001778564-26-000033
+✅ Raw Ingested 0001778564-26-000033
+✅ Raw Ingested 0001819841-26-000004
+✅ Raw Ingested 0001819841-26-000004
+✅ Raw Ingested 0001676704-26-000007
+✅ Raw Ingested 0001676704-26-000007
+✅ Raw Ingested 0001676704-26-000006
+✅ Raw Ingested 0001676704-26-000006
+✅ Raw Ingested 0001990243-26-000003
+✅ Raw Ingested 0001990243-26-000003
+✅ Raw Ingested 0001628280-26-030849
+✅ Raw Ingested 0001628280-26-030849
+✅ Raw Ingested 0001213900-26-052462
+✅ Raw Ingested 0001213900-26-052462
+✅ Raw Ingested 0001708662-26-000002
+✅ Raw Ingested 0001708662-26-000002
+✅ Raw Ingested 0001173731-26-000002
+✅ Raw Ingested 0001173731-26-000002
+✅ Raw Ingested 0001784355-26-000002
+✅ Raw Ingested 0001784355-26-000002
+✅ Raw Ingested 0001175993-26-000002
+✅ Raw Ingested 0001175993-26-000002
+✅ Raw Ingested 0001193125-26-207153
+✅ Raw Ingested 0001193125-26-207153
+✅ Raw Ingested 0001331390-26-000006
+✅ Raw Ingested 0001331390-26-000006
+✅ Raw Ingested 0000910606-26-000039
+✅ Raw Ingested 0000910606-26-000039
+✅ Raw Ingested 0001222896-26-000002
+✅ Raw Ingested 0001222896-26-000002
+✅ Raw Ingested 0001479450-26-000002
+✅ Raw Ingested 0001479450-26-000002
+✅ Raw Ingested 0001866507-26-000002
+✅ Raw Ingested 0001866507-26-000002
+✅ Raw Ingested 0001700872-26-000004
+✅ Raw Ingested 0001700872-26-000004
+✅ Raw Ingested 0001866222-26-000018
+✅ Raw Ingested 0001866222-26-000018
+✅ Raw Ingested 0002133648-26-000001
+✅ Raw Ingested 0002133648-26-000001
+✅ Raw Ingested 0001624698-26-000002
+✅ Raw Ingested 0001624698-26-000002
+✅ Raw Ingested 0001526520-26-000080
+✅ Raw Ingested 0001526520-26-000080
+✅ Raw Ingested 0001770310-26-000006
+✅ Raw Ingested 0001770310-26-000006
+✅ Raw Ingested 0001308225-26-000004
+✅ Raw Ingested 0001308225-26-000004
+✅ Raw Ingested 0001779180-26-000002
+✅ Raw Ingested 0001779180-26-000002
+✅ Raw Ingested 0001561621-26-000002
+✅ Raw Ingested 0001561621-26-000002
+✅ Raw Ingested 0001600748-26-000002
+✅ Raw Ingested 0001600748-26-000002
+✅ Raw Ingested 0001193125-26-207148
+✅ Raw Ingested 0001193125-26-207148
+✅ Raw Ingested 0001353179-26-000004
+✅ Raw Ingested 0001353179-26-000004
+✅ Raw Ingested 0001479205-26-000002
+✅ Raw Ingested 0001479205-26-000002
+✅ Raw Ingested 0001742321-26-000002
+✅ Raw Ingested 0001742321-26-000002
+✅ Raw Ingested 0001495234-26-000002
+✅ Raw Ingested 0001495234-26-000002
+✅ Raw Ingested 0001140361-26-019155
+✅ Raw Ingested 0001140361-26-019155
+✅ Raw Ingested 0001801050-26-000002
+✅ Raw Ingested 0001801050-26-000002
+✅ Raw Ingested 0001974947-26-000002
+✅ Raw Ingested 0001974947-26-000002
+✅ Raw Ingested 0001140361-26-019153
+✅ Raw Ingested 0001140361-26-019153
+✅ Raw Ingested 0000318154-26-000068
+✅ Raw Ingested 0000318154-26-000068
+✅ Raw Ingested 0001670021-26-000002
+✅ Raw Ingested 0001670021-26-000002
+✅ Raw Ingested 0000318154-26-000067
+✅ Raw Ingested 0000318154-26-000067
+✅ Raw Ingested 0000318154-26-000066
+✅ Raw Ingested 0000318154-26-000066

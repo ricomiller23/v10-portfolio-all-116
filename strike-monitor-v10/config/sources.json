@@ -1,0 +1,184 @@
+{
+  "_meta": {
+    "purpose": "Starter source allowlist for STRIKE.MONITOR — Ukraine–Russia strike exchange tracker. Drop into config/sources.json.",
+    "rule": "A source stays enabled:false until a build-time request proves it returns parseable items. Record the verification result in the README.",
+    "critical_design_note": "claim_party is a property of the OUTLET, not of the text. Connectors MUST stamp it on every item. The enrichment step must never infer it from the target country: a Russian source describing a Ukrainian strike is still a Russian source.",
+    "credibility_tiers": {
+      "tier_1": "Major wire service, official government channel, or peer-recognised analytical institution",
+      "tier_2": "Established national outlet or verified independent outlet",
+      "tier_3": "Unverified social / aggregator"
+    },
+    "claim_parties": {
+      "ukraine_official": "Government, military or state-agency channel of Ukraine — labelled, never treated as neutral",
+      "russia_official": "Government, military or state-agency channel of Russia — labelled, never treated as neutral",
+      "ukraine_media": "Ukrainian independent or state-aligned press",
+      "russia_media": "Russian independent or state-aligned press",
+      "independent_media": "International wire services and outlets not party to the conflict",
+      "analyst": "ISW-class assessment institutions, think tanks, licensed datasets",
+      "osint": "Sensor data and open-source technical verification (thermal anomalies, satellite imagery)",
+      "social": "Public social/Telegram posts — may NEVER set verification=confirmed or partially_confirmed"
+    }
+  },
+  "_roster": {
+    "rule": "18 named sources. Ingest cadence in braces. Nothing unnamed enters the pipeline.",
+    "priority_10": [
+      "1. Warfronts (Simon Whistler) — https://feeds.megaphone.fm/warfronts {30 min} — VERIFIED LIVE 16 Sep 2026 (returned the 16 Sep 2026 17:30 UTC episode)",
+      "2. The Kyiv Independent {10 min}",
+      "3. Ukrainska Pravda {10 min}",
+      "4. Ukrinform {15 min}",
+      "5. Reuters — via Google News RSS {10 min}",
+      "6. Associated Press — via Google News RSS {15 min}",
+      "7. BBC News {15 min}",
+      "8. The Guardian {15 min}",
+      "9. Al Jazeera {15 min}",
+      "10. Institute for the Study of War — https://understandingwar.org/research/russia-ukraine/ {daily ~06:00 UTC}"
+    ],
+    "additional_8": [
+      "11. The Moscow Times {15 min}", "12. Meduza {15 min}", "13. Novaya Gazeta Europe {30 min}",
+      "14. ASTRA {30 min}", "15. TASS — russia_media, labelled {15 min}", "16. Kommersant — russia_media {30 min}",
+      "17. NASA FIRMS thermal anomalies {60 min}", "18. ACLED — licence-gated {daily}"
+    ]
+  },
+  "rss_sources": [
+    { "name": "Warfronts (Simon Whistler)", "feed_url": "https://feeds.megaphone.fm/warfronts", "kind": "podcast", "credibility_tier": "tier_2", "claim_party": "analyst", "lang": "en", "enabled": true, "verify": true, "verified_on": "2026-09-16", "verified_note": "Feed returned a live episode dated Wed, 16 Sep 2026 17:30:00. Strip Megaphone ad-choice boilerplate; map to canonical weapons/facility terms; verification is ALWAYS claimed_only." },
+    { "name": "Kyiv Independent",     "feed_url": "https://kyivindependent.com/feed/",                   "credibility_tier": "tier_1", "claim_party": "ukraine_media",     "lang": "en", "enabled": true,  "verify": true },
+    { "name": "Ukrainska Pravda",     "feed_url": "https://www.pravda.com.ua/rss/",                      "credibility_tier": "tier_1", "claim_party": "ukraine_media",     "lang": "uk", "enabled": true,  "verify": true },
+    { "name": "Ukrinform",            "feed_url": "https://www.ukrinform.net/rss",                       "credibility_tier": "tier_1", "claim_party": "ukraine_media",     "lang": "en", "enabled": true,  "verify": true },
+    { "name": "Suspilne",             "feed_url": "https://suspilne.media/rss/all.xml",                  "credibility_tier": "tier_1", "claim_party": "ukraine_media",     "lang": "uk", "enabled": true,  "verify": true },
+    { "name": "Hromadske",            "feed_url": "",  "credibility_tier": "tier_2", "claim_party": "ukraine_media", "lang": "uk", "enabled": false, "verify": true, "note": "confirm the current feed path before enabling" },
+    { "name": "The Guardian (World)", "feed_url": "https://www.theguardian.com/world/rss",               "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": true,  "verify": true },
+    { "name": "BBC News (Europe)",    "feed_url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",  "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": true,  "verify": true },
+    { "name": "Al Jazeera",           "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",           "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": true,  "verify": true },
+    { "name": "Interfax Ukraine",     "feed_url": "https://en.interfax.com.ua/rss",                      "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": true,  "verify": true },
+    { "name": "Meduza (English)",     "feed_url": "https://meduza.io/en/rss/all",                        "credibility_tier": "tier_2", "claim_party": "independent_media", "lang": "en", "enabled": true,  "verify": true },
+    { "name": "The Moscow Times",     "feed_url": "",  "credibility_tier": "tier_2", "claim_party": "independent_media", "lang": "en", "enabled": false, "verify": true },
+    { "name": "Novaya Gazeta Europe", "feed_url": "",  "credibility_tier": "tier_2", "claim_party": "independent_media", "lang": "ru", "enabled": false, "verify": true },
+    { "name": "ASTRA",                "feed_url": "",  "credibility_tier": "tier_2", "claim_party": "independent_media", "lang": "ru", "enabled": false, "verify": true },
+    { "name": "The Insider",          "feed_url": "https://theins.ru/feed",                              "credibility_tier": "tier_2", "claim_party": "independent_media", "lang": "ru", "enabled": false, "verify": true },
+    { "name": "TASS (English)",       "feed_url": "https://tass.com/rss/v2.xml",                        "credibility_tier": "tier_1", "claim_party": "russia_media",      "lang": "en", "enabled": true,  "verify": true },
+    { "name": "RIA Novosti",          "feed_url": "https://ria.ru/export/rss2/archive/index.xml",        "credibility_tier": "tier_2", "claim_party": "russia_media",      "lang": "ru", "enabled": true,  "verify": true },
+    { "name": "Kommersant",           "feed_url": "https://www.kommersant.ru/RSS/news.xml",              "credibility_tier": "tier_1", "claim_party": "russia_media",      "lang": "ru", "enabled": true,  "verify": true },
+    { "name": "Reuters (Europe)",     "feed_url": "",  "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": false, "verify": true, "note": "reach via Google News RSS — direct feeds are unstable and often paywalled" },
+    { "name": "AP News (World)",      "feed_url": "",  "credibility_tier": "tier_1", "claim_party": "independent_media", "lang": "en", "enabled": false, "verify": true, "note": "reach via Google News RSS" }
+  ],
+  "google_news": {
+    "enabled": true,
+    "max_records": 50,
+    "locales": [
+      { "hl": "en-US", "gl": "US", "ceid": "US:en" },
+      { "hl": "uk",    "gl": "UA", "ceid": "UA:uk" },
+      { "hl": "ru",    "gl": "RU", "ceid": "RU:ru" }
+    ],
+    "queries": [
+      "Russia drone missile attack Ukraine",
+      "Ukraine air defense intercepted drones overnight",
+      "Ukraine power outage Russian strike energy infrastructure",
+      "Ukrainian drones strike refinery Russia",
+      "Ukrainian drones airbase Russia strike",
+      "Russian assault frontline axis Ukraine advance",
+      "Ukraine deep strike oil refinery capacity",
+      "Russia Ukraine energy strikes moratorium ceasefire",
+      "Russia glide bomb strike Kharkiv Pokrovsk Kostiantynivka",
+      "Ukraine ATACMS Storm Shadow Neptune strike occupied territory"
+    ],
+    "windowed_backfill": {
+      "months": 24,
+      "start": "2024-09-01",
+      "note": "Monthly after:/before: windows from September 2024 to today to beat the ~100-item pagination cap, mirroring the reference implementation's historical-backfill connector. Plus, for each month: the Wikipedia monthly timeline archive, the ISW archive for that month, and the Warfronts episode archive. Sequential windows, 1–2 s spacing, per-window try/catch, resumable checkpoint in connector_runs.",
+      "archive_marking": { "ingest_method": "backfill", "ui_chip": "archive", "note": "Archived rows keep their historical event_time and store first_seen_at separately; the UI shows both ('Occurred … · added to the archive …')." }
+    },
+    "refresh_on_open": {
+      "enabled": true,
+      "mechanisms": ["first mount", "visibilitychange → visible", "window focus", "pageshow with event.persisted"],
+      "throttle_seconds": 30,
+      "force_after_hidden_minutes": 5,
+      "reader_state": "sessionStorage only — a last_seen_at timestamp, no cookie, no server-side reader record",
+      "endpoint": "/api/events?since=<last_seen> with ETag/If-None-Match",
+      "metrics": ["reader_checks", "reader_checks_with_new"],
+      "note": "The freshness timestamp restamps to the check time on every open or return. A tab reopened hours later must never silently show a stale timestamp."
+    }
+  },
+  "official_sources": {
+    "ukraine_air_force_daily_report": {
+      "enabled": true, "claim_party": "ukraine_official",
+      "parses": ["launched_by_weapon_type", "intercepted_count", "oblasts_affected", "target_classes"],
+      "note": "Granular and frequent, but a belligerent self-report. Store on the wave AND as a claims row. Never let it alone produce verification=confirmed."
+    },
+    "ukraine_general_staff_summary": {
+      "enabled": true, "claim_party": "ukraine_official",
+      "parses": ["frontline_actions", "deep_strike_confirmations", "targets_struck"],
+      "note": "Evening/morning summaries. Deep-strike confirmations here are the primary source for deep_strike events; tag verification=claimed_only until corroborated."
+    },
+    "ukraine_ministry_of_energy": {
+      "enabled": true, "claim_party": "ukraine_official",
+      "parses": ["grid_damage", "outage_scope", "generation_capacity_lost"]
+    },
+    "russia_moritimes_defence_briefing": {
+      "enabled": true, "claim_party": "russia_official",
+      "parses": ["claims"],
+      "note": "Record verbatim as claims rows only (typically claims all targets were military). Never used to populate launched/interception figures."
+    },
+    "russia_regional_governors": {
+      "enabled": true, "claim_party": "russia_official",
+      "parses": ["local_impact_claims", "airport_closures"],
+      "note": "Often the only public acknowledgement of a strike inside Russia. Valuable precisely because it is grudging — quote it."
+    },
+    "isw_daily_assessment": {
+      "enabled": true, "claim_party": "analyst",
+      "parses": ["key_takeaways", "bda_notes", "axis_assessments", "unsubstantiated_claims", "terrain_change_km2"],
+      "note": "The verification backbone. Capture ISW's explicit 'has not observed evidence to substantiate' phrasing — that phrasing IS the signal that separates claimed from confirmed terrain change."
+    },
+    "nasa_firms": {
+      "enabled": true, "claim_party": "osint",
+      "note": "VIIRS thermal anomaly query within +/-36h of a reported facility strike. A positive detection sets bda_status=fire_detected; a NEGATIVE result must set nothing (absence of a detection is not absence of a strike)."
+    }
+  },
+  "telegram_channels": [
+    {
+      "handle": "REPLACE_WITH_VERIFIED_PUBLIC_CHANNEL",
+      "name": "—",
+      "claim_party": "social",
+      "credibility_tier": "tier_3",
+      "focus": null,
+      "enabled": false,
+      "rules": [
+        "Public preview only: https://t.me/s/<handle> — no account, no API key",
+        "Never private channels or groups",
+        "Never individual service members or private individuals",
+        "Never used to locate units, aircraft, vessels or air-defence sites",
+        ">=3 seconds between requests, exponential backoff on 429, hard cap per run",
+        "May NEVER set verification=confirmed or partially_confirmed"
+      ]
+    }
+  ],
+  "gdelt_config": {
+    "enabled": true,
+    "api_base": "https://api.gdeltproject.org/api/v2/doc/doc",
+    "queries": [
+      "(Ukraine OR Ukrainian) AND (drone OR missile OR strike OR refinery OR airbase)",
+      "(Україна OR українські) AND (дрони OR ракети OR удар OR НПЗ)",
+      "(Украина OR украинские) AND (дроны OR ракеты OR удар OR нефтезавод)"
+    ],
+    "mode": "ArtList",
+    "format": "json",
+    "max_records": 50,
+    "sort": "DateDesc",
+    "timeout_ms": 3500,
+    "credibility_tier": "tier_2"
+  },
+  "acled": {
+    "enabled": false,
+    "note": "Requires an ACLED access key and data licence. Document the licence decision in the README before enabling. Do not scrape ACLED."
+  },
+  "disallowed_sources": {
+    "note": "Do not ingest these, under any circumstance.",
+    "examples": [
+      "Private Telegram channels and closed groups",
+      "Anything behind a login or paywall",
+      "Personal social profiles of private individuals or service members",
+      "Content naming individual service members or their locations",
+      "Real-time unit, aircraft, vessel or air-defence positions",
+      "Leaked or hacked material"
+    ]
+  }
+}

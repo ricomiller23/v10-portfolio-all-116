@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-gunmetal-900: #0a0e14;
+  --color-gunmetal-800: #151d29;
+  --color-gunmetal-700: #23313E;
+  /* Main Gunmetal */
+  --color-gunmetal-600: #2d3e4d;
+  --color-gold-600: #a88b43;
+  --color-gold-500: #C7A252;
+  /* Main Aztec Gold */
+  --color-gold-400: #d4b76c;
+  --color-gold-300: #e2cca8;
+
+  --color-background: var(--color-gunmetal-900);
+  --color-foreground: #f3f4f6;
+  --color-card: var(--color-gunmetal-800);
+  --color-border: rgba(255, 255, 255, 0.05);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.module-card {
+  @apply bg-card border border-border rounded-xl shadow-lg overflow-hidden;
+}
+
+.section-title {
+  @apply text-xl font-bold flex items-center gap-3 mb-6;
+  font-family: var(--font-display);
+}
+
+.badge-live {
+  @apply px-2 py-1 text-[0.65rem] font-bold tracking-widest uppercase rounded border animate-pulse;
+}
